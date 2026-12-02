@@ -3,7 +3,7 @@ import { Pose, Section, SectionHead } from "./ui";
 export function Problem() {
   return (
     <Section bordered>
-      <SectionHead label="The problem" first="Selling is the only option today" second="It shouldn't be" pose={<Pose name="story-2-problem" alt="A worried capybara clutching its share over an empty wallet" />} />
+      <SectionHead label="The problem" first="Today, getting money means selling" second="and losing the shares for good" pose={<Pose name="story-2-problem" alt="A worried capybara clutching its share over an empty wallet" />} />
 
       <div className="mt-8 grid gap-10 md:grid-cols-2">
         <p className="max-w-[40ch] text-[16px] leading-relaxed text-[var(--color-muted)]">
@@ -12,7 +12,7 @@ export function Problem() {
 
         <ul className="space-y-3 text-[16px] leading-relaxed">
           {[
-            "What if your shares could get you a loan?",
+            "What if you could get the money and keep the shares?",
             "What if it took one tap?",
           ].map((line) => (
             <li key={line} className="border-b border-[var(--color-line)] pb-3 italic text-[var(--color-muted)]">
