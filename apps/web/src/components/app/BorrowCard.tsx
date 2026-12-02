@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import type { Address } from "viem";
 import { api, ApiError, type Account, type Market } from "@/lib/client";
 import { cost, parseDollars, pct, shares, ticker, usd, usdc } from "@/lib/format";
-import { positionOf } from "@/lib/position";
+import { positionOf, sharesToLock } from "@/lib/position";
 import { useSignBatch } from "./useSignBatch";
 
 type Props = { user: Address; account: Account; market: Market; canSign: boolean; onDone: () => void };
@@ -19,15 +19,19 @@ export function BorrowCard({ user, account, market, canSign, onDone }: Props) {
   const { state, sign, reset } = useSignBatch();
 
   const held = stocks.find((h) => h.reserveId === reserveId) ?? stocks[0]!;
-  // Everything in the wallet of the chosen stock is pledged. It stays yours; it secures the loan.
-  const pledge = held.inWallet;
-  const after = useMemo(
-    () => positionOf(account, market, { reserveId: held.reserveId, amount: pledge }),
-    [account, market, held.reserveId, pledge],
-  );
-  const maxUsdc = usdToUsdc(availableToBorrow(after, account.session));
+  const stock = market.stocks.find((s) => s.reserveId === held.reserveId)!;
   const amount = parseDollars(input) ?? 0n;
+  // The most on offer uses every share of this stock in the wallet; a smaller amount locks only the
+  // shares it needs, and the rest stay free.
+  const base = useMemo(() => positionOf(account, market), [account, market]);
+  const everything = useMemo(
+    () => positionOf(account, market, { reserveId: held.reserveId, amount: held.inWallet }),
+    [account, market, held.reserveId, held.inWallet],
+  );
+  const maxUsdc = usdToUsdc(availableToBorrow(everything, account.session));
   const tooMuch = amount > maxUsdc;
+  const pledge = amount > 0n && !tooMuch ? sharesToLock(base, stock, held.inWallet, usdcToUsd(amount), account.session) : 0n;
+  const after = positionOf(account, market, { reserveId: held.reserveId, amount: pledge });
   const q = quoteAfterBorrow(after, usdcToUsd(amount), account.session, market.rateRay);
   const line = q.stocks.find((s) => s.symbol === held.symbol);
   const totalShares = held.inWallet + (held.isCollateral ? held.pledged : 0n);
@@ -122,7 +126,9 @@ export function BorrowCard({ user, account, market, canSign, onDone }: Props) {
           <div className="flex justify-between gap-4">
             <dt className="text-[var(--color-muted)]">Safe unless {ticker(held.symbol)} falls below</dt>
             <dd className="tabular text-right font-medium">
-              {line.liquidationPrice ? `${usd(line.liquidationPrice)} (−${pct(line.dropToLiquidationBps ?? 0n)})` : "any price"}
+              {line.liquidationPrice && (line.dropToLiquidationBps ?? 0n) < 9_500n
+                ? `${usd(line.liquidationPrice)} (−${pct(line.dropToLiquidationBps ?? 0n)})`
+                : "almost nothing"}
             </dd>
           </div>
           <div className="flex justify-between gap-4">
@@ -130,8 +136,12 @@ export function BorrowCard({ user, account, market, canSign, onDone }: Props) {
             <dd className="tabular font-medium">{cost(q.weeklyCost)} a week</dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="text-[var(--color-muted)]">Your shares</dt>
-            <dd className="font-medium">stay yours</dd>
+            <dt className="text-[var(--color-muted)]">Locks</dt>
+            <dd className="tabular text-right font-medium">
+              {pledge > 0n
+                ? `${shares(pledge, held.decimals)} of your ${shares(totalShares, held.decimals)} ${ticker(held.symbol)}`
+                : "nothing new"}
+            </dd>
           </div>
         </dl>
       )}
