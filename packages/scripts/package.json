@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "probe": "tsx src/probe.ts",
-    "typecheck": "tsc -p ."
+    "probe": "tsx --env-file-if-exists=../../.env.local src/probe.ts",
+    "typecheck": "tsc -p .",
+    "simulate": "tsx --env-file-if-exists=../../.env.local src/simulate-borrow.ts"
   },
   "dependencies": {
     "@capybara/core": "workspace:*",

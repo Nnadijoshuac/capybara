@@ -3,10 +3,13 @@
   "private": true,
   "description": "Borrow against your stocks on Base without selling them.",
   "packageManager": "pnpm@11.1.2",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "probe": "pnpm --filter @capybara/scripts probe",
     "typecheck": "pnpm -r typecheck",
-    "test": "pnpm -r test"
+    "test": "pnpm -r test",
+    "simulate": "pnpm --filter @capybara/scripts simulate"
   }
 }
