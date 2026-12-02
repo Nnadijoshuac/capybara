@@ -92,11 +92,15 @@ await check("withdrawing with nothing pledged says so", async () => {
   return status === 400 ? true : `status ${status}`;
 });
 
-await check("US visitors are turned away from the API", async () => {
+// On a deployment Vercel sets x-vercel-ip-country itself from the real IP and ignores the one we
+// send, so the US block can only be exercised against a local server.
+const local = /localhost|127\.0\.0\.1/.test(BASE);
+if (!local) console.log("skip  US block: Vercel sets the visitor's country itself, so it cannot be faked from here");
+if (local) await check("US visitors are turned away from the API", async () => {
   return (await get("/api/market", { "x-vercel-ip-country": "US" })).status === 451 ? true : "not 451";
 });
 
-await check("US visitors are turned away from the site", async () => {
+if (local) await check("US visitors are turned away from the site", async () => {
   return (await get("/", { "x-vercel-ip-country": "US" })).status === 451 ? true : "not 451";
 });
 
