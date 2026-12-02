@@ -18,14 +18,12 @@ type Layer = {
   /** How fast it drifts up while scrolling. 0 is fixed, higher is nearer. */
   depth: number;
   motion?: "sway" | "drift" | "bob" | "hover";
-  /** Sky things that would land on the headline or button on a narrow screen. */
-  wideOnly?: boolean;
 };
 
 const layers: Layer[] = [
   { src: "/hero/hills.webp", x: 0, y: 0, w: 100, depth: 0.05 },
-  { src: "/hero/cloud.webp", x: 15, y: 12, w: 13, depth: 0.08, motion: "drift", wideOnly: true },
-  { src: "/hero/bird.webp", x: 71, y: 18, w: 7, depth: 0.12, motion: "bob", wideOnly: true },
+  { src: "/hero/cloud.webp", x: 15, y: 12, w: 13, depth: 0.08, motion: "drift" },
+  { src: "/hero/bird.webp", x: 71, y: 18, w: 7, depth: 0.12, motion: "bob" },
   { src: "/hero/river.webp", x: 0, y: 0, w: 100, depth: 0.15 },
   { src: "/hero/lilies.webp", x: 32, y: 83, w: 14, depth: 0.2 },
   { src: "/hero/dragonfly.webp", x: 55, y: 57, w: 5.5, depth: 0.22, motion: "hover" },
@@ -77,17 +75,17 @@ export function RiverScene() {
     };
   }, []);
 
-  // On a phone the stage is far wider than the screen (1300px, so the bank fills more of it), and
-  // it is anchored on the capybara, about 75% across, instead of the centre.
+  // On a phone the stage is zoomed out to 560px and pinned so the capybara sits at the right edge
+  // of the screen, with the reeds and grass coming in from the left.
   return (
     <div
       ref={stage}
-      className="pointer-events-none absolute -bottom-[6%] z-[2] left-1/2 aspect-[16/9] w-[max(100%,1100px)] -translate-x-1/2 max-sm:left-[calc(50%-980px)] max-sm:w-[1300px] max-sm:translate-x-0"
+      className="pointer-events-none absolute -bottom-[6%] z-[2] left-1/2 aspect-[16/9] w-[max(100%,1100px)] -translate-x-1/2 max-sm:left-[calc(100%-506px)] max-sm:w-[560px] max-sm:translate-x-0"
     >
       {layers.map((l) => (
         <div
           key={l.src}
-          className={`absolute ${l.wideOnly ? "max-sm:hidden" : ""}`}
+          className="absolute"
           style={{
             left: `${l.x}%`,
             top: `${l.y}%`,
