@@ -10,7 +10,7 @@ const reasons = [
 export function WhyBase() {
   return (
     <Section bordered>
-      <SectionHead label="Why Base" first="The shares and the lender" second="are already on the same chain" pose={<Pose name="capybara-why" alt="A capybara relaxing in a pool of water" />} />
+      <SectionHead label="Why Base" first="The shares and the lender" second="are already on the same chain" pose={<Pose name="story-4-why" alt="A capybara relaxing in a pool with its share floating beside it" />} />
 
       <div className="mt-8 grid gap-10 md:grid-cols-2">
         <p className="max-w-[46ch] text-[16px] leading-relaxed text-[var(--color-muted)]">
