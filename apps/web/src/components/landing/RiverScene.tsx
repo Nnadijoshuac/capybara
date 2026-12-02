@@ -75,12 +75,12 @@ export function RiverScene() {
     };
   }, []);
 
-  // On a phone the stage is zoomed out to 560px and pinned so the capybara sits at the right edge
+  // On a phone the stage is zoomed out to 760px and pinned so the capybara sits at the right edge
   // of the screen, with the reeds and grass coming in from the left.
   return (
     <div
       ref={stage}
-      className="pointer-events-none absolute -bottom-[6%] z-[2] left-1/2 aspect-[16/9] w-[max(100%,1100px)] -translate-x-1/2 max-sm:left-[calc(100%-506px)] max-sm:w-[560px] max-sm:translate-x-0"
+      className="pointer-events-none absolute -bottom-[6%] z-[2] left-1/2 aspect-[16/9] w-[max(100%,1100px)] -translate-x-1/2 max-sm:left-[calc(100%-680px)] max-sm:w-[760px] max-sm:translate-x-0"
     >
       {layers.map((l) => (
         <div
