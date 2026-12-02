@@ -98,7 +98,7 @@ export function RiverScene() {
           {/* The cursor tilt sits on its own wrapper so only it is eased. */}
           <div
             style={{
-              transform: `translate(calc(var(--mx, 0) * ${-l.depth * 60}px), calc(var(--my, 0) * ${-l.depth * 30}px))`,
+              transform: `translate(calc(var(--mx, 0) * ${-l.depth * 20}px), calc(var(--my, 0) * ${-l.depth * 10}px))`,
               transition: "transform 0.6s var(--ease-out)",
             }}
           >
