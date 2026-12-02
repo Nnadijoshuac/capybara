@@ -1,5 +1,5 @@
 import { dryRun, marketSession, maxWithdraw, quote, withdrawCalls } from "@capybara/core";
-import { account, BadRequest, client, handle, json, market, parseAddress, parseAmount } from "@/lib/server";
+import { account, BadRequest, client, handle, json, market, parseAddress, parseAmount, parseReserveId } from "@/lib/server";
 
 export const dynamic = "force-dynamic";
 
@@ -9,7 +9,7 @@ export function POST(req: Request) {
   return handle(async () => {
     const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
     const user = parseAddress(body.user);
-    const reserveId = Number(body.reserveId);
+    const reserveId = parseReserveId(body.reserveId);
     const all = body.amount === "all";
 
     const m = await market(2_000);

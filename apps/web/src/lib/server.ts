@@ -40,6 +40,13 @@ export function parseAmount(v: unknown, field: string): bigint {
   return BigInt(v);
 }
 
+/** A reserve id on the spoke: a small non-negative integer. */
+export function parseReserveId(v: unknown): number {
+  const n = typeof v === "string" ? Number(v) : v;
+  if (typeof n !== "number" || !Number.isInteger(n) || n < 0 || n > 255) throw new BadRequest("reserveId must be a whole number from the market list");
+  return n;
+}
+
 export function handle(fn: () => Promise<Response>): Promise<Response> {
   return fn().catch((e: unknown) => {
     if (e instanceof BadRequest) return json({ error: e.message }, 400);

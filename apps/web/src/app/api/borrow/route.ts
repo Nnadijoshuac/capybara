@@ -7,7 +7,7 @@ import {
   usdcToUsd,
   type Position,
 } from "@capybara/core";
-import { account, BadRequest, client, handle, json, market, parseAddress, parseAmount } from "@/lib/server";
+import { account, BadRequest, client, handle, json, market, parseAddress, parseAmount, parseReserveId } from "@/lib/server";
 
 export const dynamic = "force-dynamic";
 
@@ -24,7 +24,7 @@ export function POST(req: Request) {
     const user = parseAddress(body.user);
     const pledge = parseAmount(body.pledge, "pledge");
     const borrowUsdc = parseAmount(body.borrowUsdc, "borrowUsdc");
-    const reserveId = Number(body.reserveId);
+    const reserveId = parseReserveId(body.reserveId);
 
     const m = await market(2_000);
     const stock = m.reserves.find((r) => r.reserveId === reserveId && !r.borrowable);
