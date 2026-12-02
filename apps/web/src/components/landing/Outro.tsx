@@ -27,7 +27,7 @@ export function Footer() {
   return (
     <footer className="border-t border-[var(--color-line)]">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-[13px] text-[var(--color-muted)]">
-        <span>Capybara, borrow against what you own</span>
+        <span>Capybara, borrow against what you own. Not available in the US.</span>
         <a href="https://www.base.org/stocksmaxxing" className="hover:text-[var(--color-ink)]">
           Built for Base Stocks Maxxing, on Aave and Coinbase tokenized stocks
         </a>

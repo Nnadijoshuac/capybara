@@ -19,14 +19,13 @@ export function Hero() {
 
         <p className="mx-auto mt-5 text-[15px] text-[var(--color-muted)] sm:text-[17px]">Selling ends your stake. Borrowing keeps it.</p>
 
-        <div className="mt-8 flex flex-col items-center gap-3">
+        <div className="mt-8 flex justify-center">
           <Link
             href="/app"
             className="rounded-[var(--radius-control)] bg-[var(--color-ink)] px-6 py-3.5 text-[15px] font-medium text-white transition-opacity hover:opacity-90"
           >
             Open the app
           </Link>
-          <span className="text-[13px] text-[var(--color-muted)]">Not available in the US.</span>
         </div>
       </ScrollAway>
     </section>
