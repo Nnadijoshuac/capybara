@@ -16,7 +16,7 @@ export function Hero() {
           Get cash without selling <span className="font-normal italic text-[var(--color-muted)]">your shares</span>
         </h1>
 
-        <p className="mx-auto mt-5 text-[17px] text-[var(--color-muted)]">Borrow dollars against your stocks. Keep the shares.</p>
+        <p className="mx-auto mt-5 text-[15px] text-[var(--color-muted)] sm:text-[17px]">Borrow dollars against your stocks. Keep the shares.</p>
 
         <div className="mt-8 flex flex-col items-center gap-3">
           <Link
