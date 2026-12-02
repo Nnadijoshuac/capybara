@@ -6,7 +6,8 @@
   "scripts": {
     "probe": "tsx --env-file-if-exists=../../.env.local src/probe.ts",
     "typecheck": "tsc -p .",
-    "simulate": "tsx --env-file-if-exists=../../.env.local src/simulate-borrow.ts"
+    "simulate": "tsx --env-file-if-exists=../../.env.local src/simulate-borrow.ts",
+    "roundtrip": "tsx --env-file-if-exists=../../.env.local src/simulate-roundtrip.ts"
   },
   "dependencies": {
     "@capybara/core": "workspace:*",
