@@ -26,7 +26,7 @@ const steps = [
 export function Steps() {
   return (
     <Section bordered>
-      <SectionHead label="How it works" first="Four steps for you" second="Aave underneath" pose={<Pose name="steps" alt="A capybara holding a dollar coin" />} />
+      <SectionHead label="How it works" first="Four steps for you" second="Aave underneath" pose={<Pose name="capybara-steps" alt="A capybara holding a dollar coin" />} />
 
       <div className="mt-10 divide-y divide-[var(--color-line)] border-y border-[var(--color-line)]">
         {steps.map((step) => (

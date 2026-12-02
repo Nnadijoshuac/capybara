@@ -26,8 +26,8 @@ export function Heading({ first, second }: { first: string; second: string }) {
 }
 
 /** A section's own capybara, beside its heading. */
-export function Pose({ name, alt }: { name: "hero" | "problem" | "steps" | "why" | "proof"; alt: string }) {
-  return <Image src={`/poses/capybara-${name}.png`} alt={alt} width={132} height={132} className="h-24 w-24 shrink-0 sm:h-[132px] sm:w-[132px]" />;
+export function Pose({ name, alt }: { name: string; alt: string }) {
+  return <Image src={`/poses/${name}.png`} alt={alt} width={132} height={132} className="h-24 w-24 shrink-0 sm:h-[132px] sm:w-[132px]" />;
 }
 
 /** Label and heading on the left, the section's capybara on the right. */

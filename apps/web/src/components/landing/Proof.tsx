@@ -10,7 +10,7 @@ const figures = [
 export function Proof() {
   return (
     <Section bordered>
-      <SectionHead label="What is actually built" first="Not a mockup" second="Real Aave, real prices" pose={<Pose name="proof" alt="A capybara inspecting through a magnifying glass" />} />
+      <SectionHead label="What is actually built" first="Not a mockup" second="Real Aave, real prices" pose={<Pose name="capybara-proof" alt="A capybara inspecting through a magnifying glass" />} />
 
       <p className="mt-8 max-w-[54ch] text-[16px] leading-relaxed text-[var(--color-muted)]">
         A wallet that holds Nvidia on Base today ran the exact batch Capybara asks you to sign: pledge one
