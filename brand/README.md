@@ -1,9 +1,8 @@
 # Brand
 
-- The mascot is a character, not a drawing of the animal: a chubby, chilled capybara with an orange on its head. Generated in Gemini.
-- `capybara-wave.png` (source `mascot-wave-source.jpg`): full body, waving. This is the logo; it still reads at 32px. `capybara-mascot.png` and `capybara-{512,192,64,32}.png` are copies of it.
-- `capybara-head.png` (source `mascot-head-source.jpg`): head and shoulders, winking. For large moments on the page.
-- `mascot-v1-source.jpg`: the first, calmer mascot, kept for reference.
+- **The logo is the first capybara:** calm, three-quarter view, half-closed eyes, two flat colours (`mascot-v1-source.jpg`, cut out as `capybara-logo.png`; `capybara-mascot.png` and `capybara-{512,192,64,32}.png` are copies). Nothing on its head, no waving.
+- Each page section gets its own pose of that same capybara, drawn in the same style. Poses live in `poses/`.
+- `mascot-wave-source.jpg` and `mascot-head-source.jpg` were a rejected detour (an orange on the head, waving, winking). Kept only as a record; do not use them.
 - Never redraw the mascot in HTML or CSS. Edit the image in a design tool.
 
 ## Colours
