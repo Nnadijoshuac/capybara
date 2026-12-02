@@ -11,10 +11,12 @@
   },
   "dependencies": {
     "@capybara/core": "workspace:*",
+    "@tailwindcss/postcss": "^4.3.5",
     "next": "^16.4.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "server-only": "^0.0.1",
+    "tailwindcss": "^4.3.5",
     "viem": "^2.40.0"
   },
   "devDependencies": {
