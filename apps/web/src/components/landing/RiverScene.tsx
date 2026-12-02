@@ -75,10 +75,12 @@ export function RiverScene() {
     };
   }, []);
 
+  // On a phone the 1100px stage is wider than the screen, so it is anchored on the capybara
+  // (about 75% across) instead of the centre.
   return (
     <div
       ref={stage}
-      className="pointer-events-none absolute -bottom-[6%] left-1/2 aspect-[16/9] w-[max(100%,1100px)] -translate-x-1/2"
+      className="pointer-events-none absolute -bottom-[6%] left-1/2 aspect-[16/9] w-[max(100%,1100px)] -translate-x-1/2 max-sm:left-[calc(50%-830px)] max-sm:translate-x-0"
     >
       {layers.map((l) => (
         <div
