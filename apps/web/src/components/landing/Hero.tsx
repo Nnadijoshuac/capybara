@@ -14,7 +14,7 @@ export function Hero() {
 
       <ScrollAway className="relative z-[1] mx-auto -mt-[12vh] max-w-2xl px-6 text-center">
         <h1 className="mx-auto max-w-[15ch] text-[clamp(2.25rem,5vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
-          Get dollars without <span className="font-normal italic text-[var(--color-muted)]">losing your shares</span>
+          Get money without <span className="font-normal italic text-[var(--color-muted)]">selling your shares</span>
         </h1>
 
         <p className="mx-auto mt-5 text-[15px] text-[var(--color-muted)] sm:text-[17px]">Selling ends your stake. Borrowing keeps it.</p>
