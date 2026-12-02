@@ -35,6 +35,8 @@ export type Market = {
   /** USDC that can be borrowed right now, in USDC base units. */
   usdcLiquidity: bigint;
   usdcReserveId: number | null;
+  /** Current yearly USDC borrow rate, RAY (1e27 = 100%). Variable: it moves with pool usage. */
+  usdcBorrowRateRay: bigint;
   readAt: number;
 };
 
@@ -86,9 +88,12 @@ export async function readMarket(client: BaseClient): Promise<Market> {
   );
 
   const usdc = reserves.find((r) => r.borrowable);
-  const usdcLiquidity = usdc
-    ? await client.readContract({ address: usdc.hub, abi: hubAbi, functionName: "getAssetLiquidity", args: [BigInt(usdc.assetId)] })
-    : 0n;
+  const [usdcLiquidity, usdcBorrowRateRay] = usdc
+    ? await Promise.all([
+        client.readContract({ address: usdc.hub, abi: hubAbi, functionName: "getAssetLiquidity", args: [BigInt(usdc.assetId)] }),
+        client.readContract({ address: usdc.hub, abi: hubAbi, functionName: "getAssetDrawnRate", args: [BigInt(usdc.assetId)] }),
+      ])
+    : [0n, 0n];
 
-  return { spoke, oracle, reserves, usdcLiquidity, usdcReserveId: usdc?.reserveId ?? null, readAt: Math.floor(Date.now() / 1000) };
+  return { spoke, oracle, reserves, usdcLiquidity, usdcBorrowRateRay, usdcReserveId: usdc?.reserveId ?? null, readAt: Math.floor(Date.now() / 1000) };
 }

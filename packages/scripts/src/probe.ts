@@ -23,4 +23,5 @@ const rows = m.reserves.map((r) => ({
 }));
 console.table(rows);
 const usdc = m.reserves.find((r) => r.reserveId === m.usdcReserveId);
+console.log(`USDC borrow rate: ${(Number(m.usdcBorrowRateRay) / 1e25).toFixed(2)}% a year`);
 console.log(`USDC available to borrow: ${usdc ? formatUnits(m.usdcLiquidity, usdc.decimals) : "?"}`);

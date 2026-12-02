@@ -33,6 +33,7 @@ export const oracleAbi = parseAbi([
 export const hubAbi = parseAbi([
   "function getAssetLiquidity(uint256 assetId) view returns (uint256)",
   "function getAssetTotalOwed(uint256 assetId) view returns (uint256)",
+  "function getAssetDrawnRate(uint256 assetId) view returns (uint256)",
 ]);
 
 // Chainlink AggregatorV3: Coinbase's NAV feeds for the stock tokens use this interface.
