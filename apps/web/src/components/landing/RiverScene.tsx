@@ -6,8 +6,8 @@ import { useEffect, useRef } from "react";
 // edge in South American wetlands, grazing on grass and resting by rivers, so that is where ours
 // sits, holding on to its share.
 //
-// Each layer moves at its own speed as the page scrolls: the far hills barely, the reeds in front
-// the most. Positions are percentages of a 16:9 stage pinned to the bottom of the hero.
+// Each layer moves at its own speed as the page scrolls: the far hills lag the most, the reeds in
+// front keep pace with the page. Positions are percentages of a 16:9 stage pinned to the bottom of the hero.
 type Layer = {
   src: string;
   alt?: string;
@@ -47,7 +47,10 @@ export function RiverScene() {
     let frame = 0;
     const onScroll = () => {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => el.style.setProperty("--scroll", String(window.scrollY)));
+      frame = requestAnimationFrame(() => {
+        // Past the hero nothing here is visible, so stop moving it.
+        if (window.scrollY < window.innerHeight * 1.2) el.style.setProperty("--scroll", String(window.scrollY));
+      });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -85,13 +88,22 @@ export function RiverScene() {
             left: `${l.x}%`,
             top: `${l.y}%`,
             width: `${l.w}%`,
-            transform: `translate(calc(var(--mx, 0) * ${-l.depth * 60}px), calc(var(--my, 0) * ${-l.depth * 30}px + var(--scroll, 0) * ${-l.depth}px))`,
-            transition: "transform 0.6s var(--ease-out)",
+            // Scroll: far layers sink and lag behind the page, near ones keep pace. Sinking tucks
+            // their lower edge under the hero instead of opening a gap. No easing, or it smears.
+            transform: `translateY(calc(var(--scroll, 0) * ${(0.45 - l.depth).toFixed(2)}px))`,
           }}
         >
-          {/* Plain img: these are pre-sized webp layers and the stage scales them, so the image optimizer would only add requests. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={l.src} alt={l.alt ?? ""} className={`block w-full ${l.motion ? `scene-${l.motion}` : ""}`} />
+          {/* The cursor tilt sits on its own wrapper so only it is eased. */}
+          <div
+            style={{
+              transform: `translate(calc(var(--mx, 0) * ${-l.depth * 60}px), calc(var(--my, 0) * ${-l.depth * 30}px))`,
+              transition: "transform 0.6s var(--ease-out)",
+            }}
+          >
+            {/* Plain img: these are pre-sized webp layers and the stage scales them, so the image optimizer would only add requests. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={l.src} alt={l.alt ?? ""} className={`block w-full ${l.motion ? `scene-${l.motion}` : ""}`} />
+          </div>
         </div>
       ))}
     </div>
