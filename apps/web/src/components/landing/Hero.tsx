@@ -1,9 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export function Hero() {
   return (
     <section>
-      <div className="mx-auto max-w-2xl px-6 pb-24 pt-24 text-center sm:pt-32">
+      <div className="mx-auto max-w-2xl px-6 pb-24 pt-16 text-center sm:pt-24">
+        <Image src="/capybara-head.png" alt="Capybara, winking, with an orange on its head" width={112} height={112} priority className="mx-auto mb-7" />
         <h1 className="mx-auto max-w-[15ch] text-[clamp(2.25rem,5vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
           Get cash without selling{" "}
           <span className="font-normal italic text-[var(--color-muted)]">your shares</span>
