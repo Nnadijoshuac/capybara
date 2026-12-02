@@ -13,7 +13,7 @@ export function Proof() {
       <SectionHead label="What is actually built" first="Not a mockup" second="Real Aave, real prices" pose={<Pose name="story-5-proof" alt="A capybara checking its share through a magnifying glass" />} side="left" />
 
       <p className="mt-8 max-w-[52ch] text-[16px] leading-relaxed text-[var(--color-muted)]">
-        A real Nvidia holder borrowed and repaid on Base. Every share came back.
+        We simulated a real Nvidia holder's loan on Base mainnet. Every share came back.
       </p>
 
       <div className="mt-9 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-line)] bg-[var(--color-line)] sm:grid-cols-3">
