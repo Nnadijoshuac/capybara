@@ -47,10 +47,16 @@ export function parseReserveId(v: unknown): number {
   return n;
 }
 
+/** Remove API keys from anything that quotes an RPC URL. */
+export function redact(text: string): string {
+  return text.replace(/(\/v2\/)[A-Za-z0-9_-]+/g, "$1[key]");
+}
+
 export function handle(fn: () => Promise<Response>): Promise<Response> {
   return fn().catch((e: unknown) => {
     if (e instanceof BadRequest) return json({ error: e.message }, 400);
-    console.error(e);
+    // viem errors quote the RPC URL, and a keyed URL carries the key. Never let it reach the logs.
+    console.error(redact(e instanceof Error ? `${e.name}: ${e.message}` : String(e)));
     return json({ error: "something went wrong reading Base, try again" }, 502);
   });
 }
