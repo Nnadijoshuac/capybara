@@ -50,9 +50,25 @@ export function RiverScene() {
       frame = requestAnimationFrame(() => el.style.setProperty("--scroll", String(window.scrollY)));
     };
     window.addEventListener("scroll", onScroll, { passive: true });
+
+    // The cursor tilts the scene: each layer slides away from the pointer by its depth, so near
+    // things move more than far ones. Mouse only; a finger on a phone would just jitter it.
+    const fine = window.matchMedia("(pointer: fine)").matches;
+    let tilt = 0;
+    const onMove = (e: PointerEvent) => {
+      cancelAnimationFrame(tilt);
+      tilt = requestAnimationFrame(() => {
+        el.style.setProperty("--mx", ((e.clientX / window.innerWidth) * 2 - 1).toFixed(3));
+        el.style.setProperty("--my", ((e.clientY / window.innerHeight) * 2 - 1).toFixed(3));
+      });
+    };
+    if (fine) window.addEventListener("pointermove", onMove, { passive: true });
+
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pointermove", onMove);
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(tilt);
     };
   }, []);
 
@@ -69,7 +85,8 @@ export function RiverScene() {
             left: `${l.x}%`,
             top: `${l.y}%`,
             width: `${l.w}%`,
-            transform: `translateY(calc(var(--scroll, 0) * ${-l.depth}px))`,
+            transform: `translate(calc(var(--mx, 0) * ${-l.depth * 60}px), calc(var(--my, 0) * ${-l.depth * 30}px + var(--scroll, 0) * ${-l.depth}px))`,
+            transition: "transform 0.6s var(--ease-out)",
           }}
         >
           {/* Plain img: these are pre-sized webp layers and the stage scales them, so the image optimizer would only add requests. */}
