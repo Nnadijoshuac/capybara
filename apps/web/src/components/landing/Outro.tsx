@@ -5,7 +5,7 @@ export function Outro() {
   return (
     <section className="border-t border-[var(--color-line)] bg-[var(--color-surface)]">
       <div className="mx-auto max-w-5xl px-6 py-24 text-center sm:py-28">
-        <Image src="/capybara.png" alt="" width={72} height={72} className="mx-auto" />
+        <Image src="/capybara-wave.png" alt="" width={72} height={72} className="mx-auto" />
         <h2 className="mx-auto mt-6 max-w-[18ch] text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
           Keep the shares.
           <span className="block font-normal italic text-[var(--color-muted)]">Get the cash.</span>
