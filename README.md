@@ -1,16 +1,18 @@
 <div align="center">
 
+<img src="apps/web/public/capybara-logo.png" alt="Capybara" width="96" />
+
 # Capybara
 
 **Borrow against your stocks without selling them.**
 
 Cash from your Apple, Nvidia or Tesla shares on Base, in plain language, in one tap.
 
-[What works today](#what-works-today) · [Run locally](#run-locally) · [How a loan works](#the-life-of-a-loan) · [Base Stocks Maxxing](https://www.base.org/stocksmaxxing)
+[Live site](https://capybara-peach.vercel.app) · [Open the app](https://capybara-peach.vercel.app/app) · [What works today](#what-works-today) · [Run locally](#run-locally) · [Base Stocks Maxxing](https://www.base.org/stocksmaxxing)
 
 <sub>BASE · AAVE V4 EQUITIES HUB · COINBASE TOKENIZED STOCKS · CHAINLINK · VIEM · NEXT.JS</sub>
 
-<sub>Everything below was run against live Base mainnet state. No transaction has been sent yet: loans are proven with `eth_simulateV1` on the latest block.</sub>
+<sub>The site runs on Base mainnet. Every number below was measured against live mainnet state, but no loan has been signed and sent yet: loans are proven with `eth_simulateV1` on the latest block.</sub>
 
 </div>
 
