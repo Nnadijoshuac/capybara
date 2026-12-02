@@ -1,0 +1,12 @@
+# Build log and notes for the agent working on this repo. Never shipped.
+agent/
+
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+.next/
+.turbo/
+*.log
+coverage/
