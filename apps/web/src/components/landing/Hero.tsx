@@ -17,7 +17,7 @@ export function Hero() {
           Get dollars without <span className="font-normal italic text-[var(--color-muted)]">losing your shares</span>
         </h1>
 
-        <p className="mx-auto mt-5 text-[15px] text-[var(--color-muted)] sm:text-[17px]">Selling loses you the shares. Borrowing against them doesn&apos;t.</p>
+        <p className="mx-auto mt-5 text-[15px] text-[var(--color-muted)] sm:text-[17px]">Selling ends your stake. Borrowing keeps it.</p>
 
         <div className="mt-8 flex flex-col items-center gap-3">
           <Link
@@ -26,7 +26,9 @@ export function Hero() {
           >
             Open the app
           </Link>
-          <span className="text-[13px] text-[var(--color-muted)]">Not available in the US.</span>
+          <span className="max-w-[40ch] text-[13px] text-[var(--color-muted)]">
+            About 3.5% a year today. A big enough fall can still cost you the shares. Not available in the US.
+          </span>
         </div>
       </ScrollAway>
     </section>
