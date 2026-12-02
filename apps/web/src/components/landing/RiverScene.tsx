@@ -80,7 +80,7 @@ export function RiverScene() {
   return (
     <div
       ref={stage}
-      className="pointer-events-none absolute -bottom-[6%] left-1/2 aspect-[16/9] w-[max(100%,1100px)] -translate-x-1/2 max-sm:left-[calc(50%-830px)] max-sm:translate-x-0"
+      className="pointer-events-none absolute -bottom-[6%] z-[2] left-1/2 aspect-[16/9] w-[max(100%,1100px)] -translate-x-1/2 max-sm:left-[calc(50%-830px)] max-sm:translate-x-0"
     >
       {layers.map((l) => (
         <div
