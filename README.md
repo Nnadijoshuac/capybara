@@ -48,14 +48,15 @@ Cash from your Apple, Nvidia or Tesla shares on Base, in plain language, in one 
 
 1. [The gap](#the-gap): someone with $500 of Nvidia who needs $150 this week
 2. [The promise](#the-promise): one sentence, and what follows from it
-3. [Architecture](#architecture): what runs where, and where the truth lives
-4. [The life of a loan](#the-life-of-a-loan): pledge, borrow, repay, take back
-5. [Weekends](#weekends): why the offer shrinks on Friday night
-6. [Risk](#risk): what Capybara will and will not lend
-7. [Engineering decisions](#engineering-decisions): what broke and how it was fixed
-8. [Repository map](#repository-map)
-9. [Run locally](#run-locally)
-10. [What works today](#what-works-today)
+3. [The app](#the-app): one screen, and a preview anyone can try
+4. [Architecture](#architecture): what runs where, and where the truth lives
+5. [The life of a loan](#the-life-of-a-loan): pledge, borrow, repay, take back
+6. [Weekends](#weekends): why the offer shrinks on Friday night
+7. [Risk](#risk): what Capybara will and will not lend
+8. [Engineering decisions](#engineering-decisions): what broke and how it was fixed
+9. [Repository map](#repository-map)
+10. [Run locally](#run-locally)
+11. [What works today](#what-works-today)
 
 </details>
 
@@ -72,6 +73,20 @@ A private bank would lend against the shares, if you had six figures with them. 
 - You see one number to borrow, not a limit you can walk into.
 - You see the price at which you would be liquidated, per stock, in dollars.
 - The offer is smaller when the market is closed, and the screen says why.
+
+## The app
+
+[capybara-peach.vercel.app/app](https://capybara-peach.vercel.app/app) is one screen.
+
+| Part | What it shows |
+| --- | --- |
+| Connect | Base Account (a passkey wallet that signs a whole batch at once) or any browser wallet |
+| Get cash | Pick a stock, type an amount. Live: how much is available, "Safe unless NVDA falls below $105.04 (−30%)", about how much a week it costs, and how many shares it locks |
+| Your loan | What is owed and its weekly cost, the safe price for each pledged stock, Pay back everything, Take my shares back |
+
+A loan locks only the shares it needs. $100 against a wallet holding 9,625 NVDA locks 1.36 of them, rounded up to a hundredth of a share; the rest stay free. Max uses everything.
+
+**No tokenized stocks? See it with a real holder.** The app has a read-only preview on a wallet that holds NVDAc on Base today. Typing an amount and pressing "Check it on Base" runs the same server check and dry run a real borrow goes through, and answers "Checked against Base mainnet just now: this loan would go through." Nothing can be signed in preview.
 
 ## Architecture
 
