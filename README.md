@@ -193,6 +193,12 @@ The first Get cash screen pledged everything the wallet held of the chosen stock
 
 ## Repository map
 
+| Package | Lines | What it is |
+| --- | --- | --- |
+| `packages/core` | 884 | All chain logic and every lending decision, with its tests |
+| `apps/web` | 1419 | The landing page, the app and the API |
+| `packages/scripts` | 332 | Proofs against mainnet state, and the smoke test |
+
 ```text
 packages/core/src
   addresses.ts   Aave V4 Base addresses (from aave.com/docs, checked on chain)
@@ -205,10 +211,17 @@ packages/core/src
   actions.ts     the batches behind each button
   simulate.ts    dry run as the user's wallet
 apps/web/src
-  app/api/*      market, account, borrow, repay, withdraw
-  proxy.ts       refuses US visitors
+  app/page.tsx              the landing page
+  app/app/page.tsx          the app
+  app/api/*                 market, account, borrow, repay, withdraw
+  components/landing/*      hero riverbank (layered, parallax), sections, story poses
+  components/app/*          connect, dashboard, Get cash, your loan, batch signing
+  lib/                      server reads, API client, formatting, share locking
+  proxy.ts                  refuses US visitors
 packages/scripts/src
-  probe.ts  simulate-borrow.ts  simulate-roundtrip.ts
+  probe.ts  simulate-borrow.ts  simulate-roundtrip.ts  smoke.ts
+brand/
+  the capybara (logo, story poses, hero layers) and the colours taken from it
 ```
 
 ## Run locally
