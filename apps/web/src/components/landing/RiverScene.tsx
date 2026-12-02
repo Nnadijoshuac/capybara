@@ -18,12 +18,14 @@ type Layer = {
   /** How fast it drifts up while scrolling. 0 is fixed, higher is nearer. */
   depth: number;
   motion?: "sway" | "drift" | "bob" | "hover";
+  /** Sky things: on a phone the hero draws its own, above the words, so these hide there. */
+  sky?: boolean;
 };
 
 const layers: Layer[] = [
   { src: "/hero/hills.webp", x: 0, y: 0, w: 100, depth: 0.05 },
-  { src: "/hero/cloud.webp", x: 15, y: 12, w: 13, depth: 0.08, motion: "drift" },
-  { src: "/hero/bird.webp", x: 71, y: 18, w: 7, depth: 0.12, motion: "bob" },
+  { src: "/hero/cloud.webp", x: 15, y: 12, w: 13, depth: 0.08, motion: "drift", sky: true },
+  { src: "/hero/bird.webp", x: 71, y: 18, w: 7, depth: 0.12, motion: "bob", sky: true },
   { src: "/hero/river.webp", x: 0, y: 0, w: 100, depth: 0.15 },
   { src: "/hero/lilies.webp", x: 32, y: 83, w: 14, depth: 0.2 },
   { src: "/hero/dragonfly.webp", x: 55, y: 57, w: 5.5, depth: 0.22, motion: "hover" },
@@ -80,12 +82,12 @@ export function RiverScene() {
   return (
     <div
       ref={stage}
-      className="pointer-events-none absolute -bottom-[6%] z-[2] left-1/2 aspect-[16/9] w-[max(100%,1100px)] -translate-x-1/2 max-sm:left-[calc(100%-680px)] max-sm:w-[760px] max-sm:translate-x-0"
+      className="pointer-events-none absolute -bottom-[6%] z-[2] max-sm:-bottom-[1%] left-1/2 aspect-[16/9] w-[max(100%,1100px)] -translate-x-1/2 max-sm:left-[calc(100%-680px)] max-sm:w-[760px] max-sm:translate-x-0"
     >
       {layers.map((l) => (
         <div
           key={l.src}
-          className="absolute"
+          className={l.sky ? "absolute max-sm:hidden" : "absolute"}
           style={{
             left: `${l.x}%`,
             top: `${l.y}%`,
@@ -108,6 +110,20 @@ export function RiverScene() {
           </div>
         </div>
       ))}
+    </div>
+  );
+}
+
+/** On a phone the sky sits above the headline, sized to the screen instead of the river stage. */
+export function PhoneSky() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[24%] sm:hidden">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/hero/cloud.webp" alt="" className="scene-drift absolute left-[7%] top-[22%] w-[34%]" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/hero/cloud.webp" alt="" className="absolute right-[10%] top-[52%] w-[18%] opacity-70" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/hero/bird.webp" alt="" className="scene-bob absolute right-[12%] top-[14%] w-[14%]" />
     </div>
   );
 }
