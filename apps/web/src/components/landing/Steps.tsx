@@ -1,26 +1,10 @@
 import { Pose, Section, SectionHead } from "./ui";
 
 const steps = [
-  {
-    n: "01",
-    title: "Connect your wallet",
-    text: "Capybara reads the tokenized stocks you hold on Base. Nothing moves until you sign.",
-  },
-  {
-    n: "02",
-    title: "Choose how much cash",
-    text: "Capybara offers at most 70% of what Aave would lend, and shows the price each stock would have to fall to before it is sold.",
-  },
-  {
-    n: "03",
-    title: "Sign once",
-    text: "Your shares are pledged to Aave and USDC lands in your wallet in the same batch. Either all of it happens or none of it does.",
-  },
-  {
-    n: "04",
-    title: "Pay back when you like",
-    text: "Repay any amount at any time. Clear the loan and your shares come back to your wallet.",
-  },
+  { n: "01", title: "Connect your wallet", text: "We read the stocks you hold. Nothing moves until you sign." },
+  { n: "02", title: "Pick an amount", text: "You see the price that would cost you your shares." },
+  { n: "03", title: "Sign once", text: "Your shares go to Aave. Dollars land in your wallet." },
+  { n: "04", title: "Pay back any time", text: "Clear the loan and your shares come back." },
 ];
 
 export function Steps() {
