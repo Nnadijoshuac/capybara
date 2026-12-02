@@ -1,0 +1,106 @@
+// Checks a running Capybara (pnpm --filter @capybara/web dev, or a deployment) end to end:
+// every page, every API route, the refusals and the US block. Prints one line per check and
+// exits non-zero if any fails.
+//
+//   pnpm smoke                         http://localhost:3100
+//   pnpm smoke https://capybara.app    any deployment
+const BASE = (process.argv.slice(2).find((a) => a.startsWith("http")) ?? "http://localhost:3100").replace(/\/$/, "");
+// A wallet that holds NVDAc on Base and has no Aave loan, used read-only.
+const HOLDER = "0xF668e21993f0ACd7ab00BB1cFbAeD0df28A3C8EC";
+const NVDA_RESERVE = 5;
+
+let failed = 0;
+async function check(name: string, run: () => Promise<string | true>) {
+  try {
+    const r = await run();
+    if (r === true) console.log(`ok    ${name}`);
+    else {
+      failed++;
+      console.log(`FAIL  ${name}: ${r}`);
+    }
+  } catch (e) {
+    failed++;
+    console.log(`FAIL  ${name}: ${(e as Error).message}`);
+  }
+}
+
+const get = (path: string, headers: Record<string, string> = {}) => fetch(BASE + path, { headers });
+const post = (path: string, body: unknown) =>
+  fetch(BASE + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+const json = async (r: Response) => ({ status: r.status, body: (await r.json()) as Record<string, unknown> });
+
+await check("landing page loads", async () => ((await get("/")).status === 200 ? true : "not 200"));
+await check("app page loads", async () => ((await get("/app")).status === 200 ? true : "not 200"));
+
+await check("market lists the stocks with prices and the USDC rate", async () => {
+  const { status, body } = await json(await get("/api/market"));
+  const stocks = body.stocks as { symbol: string; price: string }[];
+  if (status !== 200) return `status ${status}`;
+  if (!stocks?.some((s) => s.symbol === "NVDAc")) return "no NVDAc";
+  if (stocks.some((s) => BigInt(s.price) <= 0n)) return "a stock has no price";
+  return BigInt(body.rateRay as string) > 0n ? true : "no rate";
+});
+
+await check("account reads a real holder", async () => {
+  const { status, body } = await json(await get(`/api/account/${HOLDER}`));
+  if (status !== 200) return `status ${status}`;
+  return (body.holdings as unknown[]).length > 0 ? true : "holder shows no stock";
+});
+
+await check("account refuses a malformed address", async () => {
+  return (await get("/api/account/0x123")).status === 400 ? true : "not 400";
+});
+
+await check("a sensible borrow is approved and dry-runs", async () => {
+  const { status, body } = await json(await post("/api/borrow", { user: HOLDER, reserveId: NVDA_RESERVE, pledge: "100000000", borrowUsdc: "20000000" }));
+  if (status !== 200 || body.ok !== true) return `status ${status} ${JSON.stringify(body)}`;
+  return (body.calls as unknown[]).length === 4 ? true : "expected four calls";
+});
+
+await check("a greedy borrow is refused with the real maximum", async () => {
+  const { status, body } = await json(await post("/api/borrow", { user: HOLDER, reserveId: NVDA_RESERVE, pledge: "100000000", borrowUsdc: "1000000000" }));
+  return status === 409 && body.reason === "over-offer" && BigInt(body.maxBorrowUsd as string) > 0n ? true : `${status} ${JSON.stringify(body)}`;
+});
+
+await check("borrowing against stock the wallet does not hold is refused", async () => {
+  const { status } = await json(await post("/api/borrow", { user: HOLDER, reserveId: NVDA_RESERVE, pledge: "10000000000000000", borrowUsdc: "1" }));
+  return status === 400 ? true : `status ${status}`;
+});
+
+await check("borrowing against USDC itself is refused", async () => {
+  const { status } = await json(await post("/api/borrow", { user: HOLDER, reserveId: 7, pledge: "1", borrowUsdc: "1" }));
+  return status === 400 ? true : `status ${status}`;
+});
+
+await check("a malformed reserveId is refused", async () => {
+  const { status } = await json(await post("/api/borrow", { user: HOLDER, reserveId: "x", pledge: "1", borrowUsdc: "1" }));
+  return status === 400 ? true : `status ${status}`;
+});
+
+await check("an amount that is not a whole number is refused", async () => {
+  const { status } = await json(await post("/api/borrow", { user: HOLDER, reserveId: NVDA_RESERVE, pledge: "1.5", borrowUsdc: "1" }));
+  return status === 400 ? true : `status ${status}`;
+});
+
+await check("repaying with no loan says so", async () => {
+  const { status, body } = await json(await post("/api/repay", { user: HOLDER, amount: "all" }));
+  return status === 409 && body.reason === "nothing-owed" ? true : `${status} ${JSON.stringify(body)}`;
+});
+
+await check("withdrawing with nothing pledged says so", async () => {
+  const { status } = await json(await post("/api/withdraw", { user: HOLDER, reserveId: NVDA_RESERVE, amount: "all" }));
+  return status === 400 ? true : `status ${status}`;
+});
+
+await check("US visitors are turned away from the API", async () => {
+  return (await get("/api/market", { "x-vercel-ip-country": "US" })).status === 451 ? true : "not 451";
+});
+
+await check("US visitors are turned away from the site", async () => {
+  return (await get("/", { "x-vercel-ip-country": "US" })).status === 451 ? true : "not 451";
+});
+
+console.log(failed ? `\n${failed} check(s) failed` : "\nall checks passed");
+process.exit(failed ? 1 : 0);
+
+export {};

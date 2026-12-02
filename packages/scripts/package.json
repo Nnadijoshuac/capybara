@@ -7,7 +7,8 @@
     "probe": "tsx --env-file-if-exists=../../.env.local src/probe.ts",
     "typecheck": "tsc -p .",
     "simulate": "tsx --env-file-if-exists=../../.env.local src/simulate-borrow.ts",
-    "roundtrip": "tsx --env-file-if-exists=../../.env.local src/simulate-roundtrip.ts"
+    "roundtrip": "tsx --env-file-if-exists=../../.env.local src/simulate-roundtrip.ts",
+    "smoke": "tsx src/smoke.ts"
   },
   "dependencies": {
     "@capybara/core": "workspace:*",
