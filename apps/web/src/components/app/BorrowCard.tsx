@@ -71,12 +71,12 @@ export function BorrowCard({ user, account, market, canSign, onDone }: Props) {
       ? "Confirming on Base…"
       : "Checking with Base…"
     : canSign
-      ? `Get ${amount > 0n ? usdc(amount) : "cash"}`
+      ? `Borrow ${amount > 0n ? usdc(amount) : "dollars"}`
       : "Check it on Base";
 
   return (
     <section className="mt-8">
-      <h2 className="text-[22px] font-semibold tracking-[-0.02em]">Get cash</h2>
+      <h2 className="text-[22px] font-semibold tracking-[-0.02em]">Borrow dollars</h2>
 
       <div className="mt-5 flex flex-wrap gap-2">
         {stocks.map((h) => (
