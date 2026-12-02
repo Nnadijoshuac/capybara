@@ -7,6 +7,8 @@ export function Hero() {
   return (
     <section className="relative flex h-[calc(100svh-61px)] min-h-[560px] items-center overflow-hidden">
       <RiverScene />
+      {/* The river melts into the page instead of stopping at a hard line. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-24 bg-gradient-to-b from-transparent to-[var(--color-paper)]" />
 
       <div className="relative z-10 mx-auto -mt-[12vh] max-w-2xl px-6 text-center">
         <h1 className="mx-auto max-w-[15ch] text-[clamp(2.25rem,5vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
