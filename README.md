@@ -173,6 +173,24 @@ A full market read is about sixty contract reads. Alchemy's free tier answered "
 In Aave V3 the borrow limit sat below the liquidation threshold. In V4 they are one number. A screen that shows "you can borrow up to $X" using Aave's number would be showing the liquidation point. Capybara shows its own, smaller offer and puts Aave's number only where it belongs: as the price that would cost you the stock.
 </details>
 
+<details>
+<summary><b>5. A wallet SDK that would not build</b></summary>
+
+Adding Base Account broke `/app` with `Module not found: Can't resolve '@x402/core/client'`. The Base Account SDK depends on Coinbase's CDP SDK, which lazily imports x402 payment packages declared as optional peers. Next bundled the SDK's Node build for server rendering and went looking for them. The wallet part of the app now renders in the browser only, and the fifteen x402 entry points resolve to an empty module that would fail loudly if anything ever called it.
+</details>
+
+<details>
+<summary><b>6. The first app locked every share for a $100 loan</b></summary>
+
+The first Get cash screen pledged everything the wallet held of the chosen stock. In preview that meant 9,762 NVDA behind a $100 loan, and the safe line read "$0.01 (−100%)": true, and useless. The screen now works out the fewest shares that cover the amount under the offer, rounded up to a hundredth of a share. The same $100 locks 1.36 shares and the safe line reads $105.04 (−30%).
+</details>
+
+<details>
+<summary><b>7. The US block cannot be tested from outside the US, which is the point</b></summary>
+
+`pnpm smoke` fakes an American visitor by sending `x-vercel-ip-country: US`. Locally that returns 451. Against the deployment it returned 200, because Vercel sets that header itself from the real IP and drops the one sent. So the check runs locally and is skipped against a deployment, and nobody can get past the block by sending a header.
+</details>
+
 ## Repository map
 
 ```text
