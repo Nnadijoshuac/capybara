@@ -4,7 +4,7 @@ import { ScrollAway } from "./ScrollAway";
 
 // The hero is a screen of its own: exactly the viewport under the nav, so the next section never
 // peeks in. The words sit centred in the sky, a little above the middle so the riverbank has room.
-export function Hero({ ratePct }: { ratePct: string | null }) {
+export function Hero() {
   return (
     <section className="relative flex h-[calc(100svh-61px)] min-h-[560px] items-center overflow-hidden">
       <PhoneSky />
@@ -26,9 +26,7 @@ export function Hero({ ratePct }: { ratePct: string | null }) {
           >
             Open the app
           </Link>
-          <span className="max-w-[40ch] text-[13px] text-[var(--color-muted)]">
-            {ratePct ? `About ${ratePct}% a year today.` : "Interest varies."} A big enough fall can still cost you the shares. Not available in the US.
-          </span>
+          <span className="text-[13px] text-[var(--color-muted)]">Not available in the US.</span>
         </div>
       </ScrollAway>
     </section>
