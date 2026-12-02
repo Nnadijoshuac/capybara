@@ -116,6 +116,23 @@ export function repayToBeSafe(p: Position, session: MarketSession): bigint {
   return over > 0n ? over : 0n;
 }
 
+/** The most of one pledged stock that can come back to the wallet while staying under the offer
+ *  ceiling. With no debt that is everything. Raw token units. */
+export function maxWithdraw(p: Position, symbol: string, session: MarketSession): bigint {
+  const c = p.collateral.find((x) => x.symbol === symbol);
+  if (!c) return 0n;
+  if (p.debt === 0n) return c.amount;
+  // ceiling(after) = (limit - removedValue * cf) * offer >= debt
+  // => removedValue <= (limit - debt / offer) / cf
+  const offer = OFFER_FRACTION_BPS[session];
+  const limitNeeded = (p.debt * BPS + offer - 1n) / offer; // round up: never let the user over-withdraw
+  const spare = aaveLimit(p) - limitNeeded;
+  if (spare <= 0n) return 0n;
+  const removableValue = (spare * BPS) / BigInt(c.collateralFactorBps);
+  const removable = (removableValue * 10n ** BigInt(c.decimals)) / c.price;
+  return removable < c.amount ? removable : c.amount;
+}
+
 /** USDC base units (6 decimals) to USD_DECIMALS and back. USDC is counted at $1, as Aave does. */
 export const usdcToUsd = (usdc: bigint) => usdc * 100n;
 export const usdToUsdc = (usdValue: bigint) => usdValue / 100n;

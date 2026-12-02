@@ -6,6 +6,7 @@ import {
   dropToLiquidationBps,
   healthFactorBps,
   liquidationPrice,
+  maxWithdraw,
   offerCeiling,
   repayToBeSafe,
   totalValue,
@@ -135,6 +136,32 @@ describe("repaying", () => {
   it("asks for exactly the amount over the ceiling", () => {
     const p = pos([aapl(1)], 180);
     expect(repayToBeSafe(p, "closed")).toBe(usd(180) - offerCeiling(p, "closed"));
+  });
+});
+
+describe("taking stock back", () => {
+  it("returns everything when nothing is owed", () => {
+    expect(maxWithdraw(pos([aapl(2)]), "AAPLc", "open")).toBe(2n * 10n ** 8n);
+  });
+
+  it("returns nothing of a stock that is not pledged", () => {
+    expect(maxWithdraw(pos([aapl(1)]), "NVDAc", "open")).toBe(0n);
+  });
+
+  it("keeps enough pledged that the loan stays under the offer ceiling", () => {
+    const p = pos([aapl(2)], 100);
+    const max = maxWithdraw(p, "AAPLc", "open");
+    expect(max).toBeGreaterThan(0n);
+    expect(max).toBeLessThan(2n * 10n ** 8n);
+    const after = { ...p, collateral: [{ ...p.collateral[0]!, amount: p.collateral[0]!.amount - max }] };
+    expect(offerCeiling(after, "open")).toBeGreaterThanOrEqual(p.debt);
+    // one more satoshi-of-a-share would break the ceiling
+    const tooMuch = { ...p, collateral: [{ ...p.collateral[0]!, amount: p.collateral[0]!.amount - max - 1000n }] };
+    expect(offerCeiling(tooMuch, "open")).toBeLessThan(p.debt);
+  });
+
+  it("returns nothing when the loan is already over the ceiling", () => {
+    expect(maxWithdraw(pos([aapl(1)], 200), "AAPLc", "open")).toBe(0n);
   });
 });
 
