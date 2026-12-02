@@ -24,7 +24,7 @@ const layers: Layer[] = [
   { src: "/hero/hills.webp", x: 0, y: 0, w: 100, depth: 0.05 },
   { src: "/hero/river.webp", x: 0, y: 0, w: 100, depth: 0.15 },
   { src: "/hero/lilies.webp", x: 32, y: 83, w: 14, depth: 0.2 },
-  { src: "/hero/dragonfly.webp", x: 55, y: 57, w: 5.5, depth: 0.22, motion: "hover" },
+  { src: "/hero/dragonfly.webp", x: 57, y: 70, w: 5.5, depth: 0.22, motion: "hover" },
   {
     src: "/hero/capybara.webp",
     alt: "A capybara sitting at the river's edge, hugging its share",
