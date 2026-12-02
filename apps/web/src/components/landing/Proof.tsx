@@ -16,7 +16,7 @@ export function Proof() {
       <p className="mt-8 max-w-[54ch] text-[16px] leading-relaxed text-[var(--color-muted)]">
         A wallet that holds Nvidia on Base today ran the exact batch Capybara asks you to sign: pledge one
         share, borrow, pay it all back a week later. Every share came back. Aave&apos;s own safety number and
-        Capybara&apos;s agreed to the fourth decimal place.
+        Capybara&apos;s agreed to three decimal places.
       </p>
 
       <div className="mt-9 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-line)] bg-[var(--color-line)] sm:grid-cols-3">
