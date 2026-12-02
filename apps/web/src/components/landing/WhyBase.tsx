@@ -1,4 +1,4 @@
-import { Heading, Label, Section } from "./ui";
+import { Pose, Section, SectionHead } from "./ui";
 
 const reasons = [
   ["One real share behind every token", "Coinbase holds a share of the company for each token it issues on Base."],
@@ -10,8 +10,7 @@ const reasons = [
 export function WhyBase() {
   return (
     <Section bordered>
-      <Label>Why Base</Label>
-      <Heading first="The shares and the lender" second="are already on the same chain" />
+      <SectionHead label="Why Base" first="The shares and the lender" second="are already on the same chain" pose={<Pose name="why" alt="A capybara relaxing in a pool of water" />} />
 
       <div className="mt-8 grid gap-10 md:grid-cols-2">
         <p className="max-w-[46ch] text-[16px] leading-relaxed text-[var(--color-muted)]">
