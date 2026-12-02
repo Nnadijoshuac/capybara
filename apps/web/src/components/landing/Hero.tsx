@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PhoneSky, RiverScene } from "./RiverScene";
+import { RiverScene, Sky } from "./RiverScene";
 import { ScrollAway } from "./ScrollAway";
 
 // The hero is a screen of its own: exactly the viewport under the nav, so the next section never
@@ -7,7 +7,7 @@ import { ScrollAway } from "./ScrollAway";
 export function Hero() {
   return (
     <section className="relative flex h-[calc(100svh-61px)] min-h-[560px] items-center overflow-hidden">
-      <PhoneSky />
+      <Sky />
       <RiverScene />
       {/* The river melts into the page instead of stopping at a hard line. */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-10 bg-gradient-to-b sm:h-24 from-transparent to-[var(--color-paper)]" />

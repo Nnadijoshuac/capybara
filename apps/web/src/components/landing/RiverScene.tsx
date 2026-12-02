@@ -18,14 +18,10 @@ type Layer = {
   /** How fast it drifts up while scrolling. 0 is fixed, higher is nearer. */
   depth: number;
   motion?: "sway" | "drift" | "bob" | "hover";
-  /** Sky things: on a phone the hero draws its own, above the words, so these hide there. */
-  sky?: boolean;
 };
 
 const layers: Layer[] = [
   { src: "/hero/hills.webp", x: 0, y: 0, w: 100, depth: 0.05 },
-  { src: "/hero/cloud.webp", x: 15, y: 12, w: 13, depth: 0.08, motion: "drift", sky: true },
-  { src: "/hero/bird.webp", x: 71, y: 18, w: 7, depth: 0.12, motion: "bob", sky: true },
   { src: "/hero/river.webp", x: 0, y: 0, w: 100, depth: 0.15 },
   { src: "/hero/lilies.webp", x: 32, y: 83, w: 14, depth: 0.2 },
   { src: "/hero/dragonfly.webp", x: 55, y: 57, w: 5.5, depth: 0.22, motion: "hover" },
@@ -87,7 +83,7 @@ export function RiverScene() {
       {layers.map((l) => (
         <div
           key={l.src}
-          className={l.sky ? "absolute max-sm:hidden" : "absolute"}
+          className="absolute"
           style={{
             left: `${l.x}%`,
             top: `${l.y}%`,
@@ -114,16 +110,17 @@ export function RiverScene() {
   );
 }
 
-/** On a phone the sky sits above the headline, sized to the screen instead of the river stage. */
-export function PhoneSky() {
+/** The sky: a cloud, a smaller cloud and the bird, placed from the top of the hero so they sit in
+ *  open sky above the words at any window size. The river scene is pinned to the bottom instead. */
+export function Sky() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[24%] sm:hidden">
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[34%]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/hero/cloud.webp" alt="" className="scene-drift absolute left-[7%] top-[22%] w-[34%]" />
+      <img src="/hero/cloud.webp" alt="" className="scene-drift absolute left-[7%] top-[20%] w-[34%] sm:left-[12%] sm:w-[11%]" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/hero/cloud.webp" alt="" className="absolute right-[10%] top-[52%] w-[18%] opacity-70" />
+      <img src="/hero/cloud.webp" alt="" className="absolute right-[10%] top-[52%] w-[18%] opacity-70 sm:right-[18%] sm:top-[46%] sm:w-[6%]" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/hero/bird.webp" alt="" className="scene-bob absolute right-[12%] top-[14%] w-[14%]" />
+      <img src="/hero/bird.webp" alt="" className="scene-bob absolute right-[12%] top-[14%] w-[14%] sm:right-[24%] sm:top-[18%] sm:w-[5%]" />
     </div>
   );
 }
