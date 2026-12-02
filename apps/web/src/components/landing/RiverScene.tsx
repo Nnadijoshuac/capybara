@@ -1,0 +1,82 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+// The hero's riverbank, built from separate layers so it has depth. Capybaras live at the water's
+// edge in South American wetlands, grazing on grass and resting by rivers, so that is where ours
+// sits, holding on to its share.
+//
+// Each layer moves at its own speed as the page scrolls: the far hills barely, the reeds in front
+// the most. Positions are percentages of a 16:9 stage pinned to the bottom of the hero.
+type Layer = {
+  src: string;
+  alt?: string;
+  /** Left and top as % of the stage, width as % of the stage width. */
+  x: number;
+  y: number;
+  w: number;
+  /** How fast it drifts up while scrolling. 0 is fixed, higher is nearer. */
+  depth: number;
+  motion?: "sway" | "drift" | "bob" | "hover";
+};
+
+const layers: Layer[] = [
+  { src: "/hero/hills.webp", x: 0, y: 0, w: 100, depth: 0.05 },
+  { src: "/hero/cloud.webp", x: 15, y: 12, w: 13, depth: 0.08, motion: "drift" },
+  { src: "/hero/bird.webp", x: 71, y: 18, w: 7, depth: 0.12, motion: "bob" },
+  { src: "/hero/river.webp", x: 0, y: 0, w: 100, depth: 0.15 },
+  { src: "/hero/lilies.webp", x: 32, y: 83, w: 14, depth: 0.2 },
+  { src: "/hero/dragonfly.webp", x: 55, y: 57, w: 5.5, depth: 0.22, motion: "hover" },
+  {
+    src: "/hero/capybara.webp",
+    alt: "A capybara sitting at the river's edge, hugging its share",
+    x: 62.5,
+    y: 52,
+    w: 26,
+    depth: 0.25,
+  },
+  { src: "/hero/reeds.webp", x: 0, y: 0, w: 100, depth: 0.4, motion: "sway" },
+];
+
+export function RiverScene() {
+  const stage = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = stage.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => el.style.setProperty("--scroll", String(window.scrollY)));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={stage}
+      className="pointer-events-none absolute bottom-0 left-1/2 aspect-[16/9] w-[max(100%,1100px)] -translate-x-1/2"
+    >
+      {layers.map((l) => (
+        <div
+          key={l.src}
+          className="absolute"
+          style={{
+            left: `${l.x}%`,
+            top: `${l.y}%`,
+            width: `${l.w}%`,
+            transform: `translateY(calc(var(--scroll, 0) * ${-l.depth}px))`,
+          }}
+        >
+          {/* Plain img: these are pre-sized webp layers and the stage scales them, so the image optimizer would only add requests. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={l.src} alt={l.alt ?? ""} className={`block w-full ${l.motion ? `scene-${l.motion}` : ""}`} />
+        </div>
+      ))}
+    </div>
+  );
+}
