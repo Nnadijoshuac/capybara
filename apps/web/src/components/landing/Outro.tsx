@@ -7,8 +7,8 @@ export function Outro() {
       <div className="mx-auto max-w-5xl px-6 py-24 text-center sm:py-28">
         <Image src="/poses/story-6-closing.png" alt="A capybara asleep, still holding its share, with dollar coins beside it" width={190} height={190} className="mx-auto" />
         <h2 className="mx-auto mt-6 max-w-[18ch] text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
-          Keep the shares.
-          <span className="block font-normal italic text-[var(--color-muted)]">Get the cash.</span>
+          Sell, and they&apos;re gone.
+          <span className="block font-normal italic text-[var(--color-muted)]">Borrow, and they&apos;re still yours.</span>
         </h2>
         <div className="mt-9 flex justify-center">
           <Link
@@ -27,7 +27,7 @@ export function Footer() {
   return (
     <footer className="border-t border-[var(--color-line)]">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-[13px] text-[var(--color-muted)]">
-        <span>Capybara, cash against what you own</span>
+        <span>Capybara, borrow against what you own</span>
         <a href="https://www.base.org/stocksmaxxing" className="hover:text-[var(--color-ink)]">
           Built for Base Stocks Maxxing, on Aave and Coinbase tokenized stocks
         </a>
