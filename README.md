@@ -38,9 +38,10 @@ Cash from your Apple, Nvidia or Tesla shares on Base, in plain language, in one 
 | What has been observed | Where the boundary is |
 | --- | --- |
 | Borrowing against a real NVDAc holding works on today's mainnet state, and Aave's health factor matches Capybara's to 0.0003 | Simulated, not sent. No signature from a real user yet |
-| A full loan round trip returns every unit of stock and costs only interest | The interface is not built yet; the product today is the API |
+| A full loan round trip returns every unit of stock and costs only interest | The app has only been exercised in preview, on a real holder's wallet, read-only |
+| The live app checks and dry-runs a borrow as the user's wallet on mainnet before asking for a signature | Signing has been built for Base Account and browser wallets but not yet used for real |
 | Policy refuses unsafe borrows and unsafe withdrawals (35 unit tests) | Offer fractions (70% / 55% of Aave's limit) are our judgement, not a risk model |
-| US visitors are refused (HTTP 451) | Country comes from Vercel's IP header; a VPN gets around it |
+| US visitors are refused (HTTP 451), and the country cannot be faked with a header | Country comes from the visitor's IP; a VPN gets around it |
 
 <details>
 <summary><b>Contents</b></summary>
