@@ -1,10 +1,9 @@
-import { Heading, Label, Section } from "./ui";
+import { Pose, Section, SectionHead } from "./ui";
 
 export function Problem() {
   return (
     <Section bordered>
-      <Label>The problem</Label>
-      <Heading first="Selling is the only option today" second="It shouldn't be" />
+      <SectionHead label="The problem" first="Selling is the only option today" second="It shouldn't be" pose={<Pose name="problem" alt="A capybara looking at an empty wallet" />} />
 
       <div className="mt-8 grid gap-10 md:grid-cols-2">
         <div className="max-w-[46ch] space-y-4 text-[16px] leading-relaxed text-[var(--color-muted)]">
