@@ -8,7 +8,7 @@
   4. `story-4-why`: relaxing on a Sunday, the share floating safely beside it.
   5. `story-5-proof`: checking the share through a magnifying glass.
   6. `story-6-closing`: asleep, still holding the share, dollars beside it.
-- Gemini refuses to draw banknotes, so cash is always coins.
+- Gemini refuses to make images of banknotes, so money is always shown as coins.
 - `mascot-wave-source.jpg` and `mascot-head-source.jpg` were a rejected detour (an orange on the head, waving, winking). Kept only as a record; do not use them.
 - Never redraw the mascot in HTML or CSS. Edit the image in a design tool.
 
