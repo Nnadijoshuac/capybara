@@ -41,7 +41,7 @@ export function Dashboard({ user, canSign, onLeave, leaveLabel }: { user: Addres
             </p>
           )}
 
-          {a.debtUsdc > 0n && <LoanCard user={user} account={a} market={m} canSign={canSign} onDone={refresh} />}
+          {(a.debtUsdc > 0n || a.holdings.some((h) => h.pledged > 0n)) && <LoanCard user={user} account={a} market={m} canSign={canSign} onDone={refresh} />}
 
           {hasStock ? (
             <BorrowCard user={user} account={a} market={m} canSign={canSign} onDone={refresh} />
