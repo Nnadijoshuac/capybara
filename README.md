@@ -4,9 +4,9 @@
 
 # Capybara
 
-**Borrow against your stocks without selling them.**
+**Get dollars without losing your shares.**
 
-Cash from your Apple, Nvidia or Tesla shares on Base, in plain language, in one tap.
+Selling loses you the shares. Borrowing against them on Base doesn't: one tap, in plain language.
 
 [Live site](https://capybara-peach.vercel.app) · [Open the app](https://capybara-peach.vercel.app/app) · [What works today](#what-works-today) · [Run locally](#run-locally) · [Base Stocks Maxxing](https://www.base.org/stocksmaxxing)
 
@@ -68,7 +68,7 @@ A private bank would lend against the shares, if you had six figures with them. 
 
 ## The promise
 
-**Get cash from your stocks without selling them, and always know the price that would cost you your shares.**
+**Get dollars from your shares without losing them, and always know the price that would cost you them.**
 
 - You see one number to borrow, not a limit you can walk into.
 - You see the price at which you would be liquidated, per stock, in dollars.
@@ -81,7 +81,7 @@ A private bank would lend against the shares, if you had six figures with them. 
 | Part | What it shows |
 | --- | --- |
 | Connect | Base Account (a passkey wallet that signs a whole batch at once) or any browser wallet |
-| Get cash | Pick a stock, type an amount. Live: how much is available, "Safe unless NVDA falls below $105.04 (−30%)", about how much a week it costs, and how many shares it locks |
+| Borrow dollars | Pick a stock, type an amount. Live: how much is available, "Safe unless NVDA falls below $105.04 (−30%)", about how much a week it costs, and how many shares it locks |
 | Your loan | What is owed and its weekly cost, the safe price for each pledged stock, Pay back everything, Take my shares back |
 
 A loan locks only the shares it needs. $100 against a wallet holding 9,625 NVDA locks 1.36 of them, rounded up to a hundredth of a share; the rest stay free. Max uses everything.
@@ -182,7 +182,7 @@ Adding Base Account broke `/app` with `Module not found: Can't resolve '@x402/co
 <details>
 <summary><b>6. The first app locked every share for a $100 loan</b></summary>
 
-The first Get cash screen pledged everything the wallet held of the chosen stock. In preview that meant 9,762 NVDA behind a $100 loan, and the safe line read "$0.01 (−100%)": true, and useless. The screen now works out the fewest shares that cover the amount under the offer, rounded up to a hundredth of a share. The same $100 locks 1.36 shares and the safe line reads $105.04 (−30%).
+The first borrow screen pledged everything the wallet held of the chosen stock. In preview that meant 9,762 NVDA behind a $100 loan, and the safe line read "$0.01 (−100%)": true, and useless. The screen now works out the fewest shares that cover the amount under the offer, rounded up to a hundredth of a share. The same $100 locks 1.36 shares and the safe line reads $105.04 (−30%).
 </details>
 
 <details>
@@ -215,7 +215,7 @@ apps/web/src
   app/app/page.tsx          the app
   app/api/*                 market, account, borrow, repay, withdraw
   components/landing/*      hero riverbank (layered, parallax), sections, story poses
-  components/app/*          connect, dashboard, Get cash, your loan, batch signing
+  components/app/*          connect, dashboard, borrow dollars, your loan, batch signing
   lib/                      server reads, API client, formatting, share locking
   proxy.ts                  refuses US visitors
 packages/scripts/src
@@ -266,7 +266,7 @@ BASE_RPC_URL=https://base-mainnet.g.alchemy.com/v2/<key>
 
 <div align="center">
 
-<sub>Keep the shares. Get the cash.</sub>
+<sub>Sell, and they're gone. Borrow, and they're still yours.</sub>
 
 <sub>Built for [Base Stocks Maxxing Season ↗](https://www.base.org/stocksmaxxing)</sub>
 
