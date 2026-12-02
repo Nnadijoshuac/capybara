@@ -8,11 +8,12 @@
 //
 //   pnpm simulate                       uses the default holder below
 //   pnpm simulate 0xHolder NVDAc        any holder and stock
-import { decodeFunctionResult, encodeFunctionData, formatUnits, getAddress, type Address, type Hex } from "viem";
+import { decodeFunctionResult, encodeFunctionData, formatUnits, getAddress, type Address } from "viem";
 import {
   AAVE_V4_BASE,
   baseClient,
   availableToBorrow,
+  borrowCalls,
   checkBorrow,
   erc20Abi,
   healthFactorBps,
@@ -54,15 +55,12 @@ const decision = checkBorrow(position, borrowUsd, session);
 if (!decision.ok) throw new Error(`policy refused: ${decision.reason}`);
 const borrowUsdc = usdToUsdc(borrowUsd);
 
-const call = (to: Address, data: Hex) => ({ from: holder, to, data });
+// The same batch the app asks a user to sign, plus two reads in the same block.
 const calls = [
-  call(stock.underlying, encodeFunctionData({ abi: erc20Abi, functionName: "approve", args: [spoke, amount] })),
-  call(spoke, encodeFunctionData({ abi: spokeAbi, functionName: "supply", args: [BigInt(stock.reserveId), amount, holder] })),
-  call(spoke, encodeFunctionData({ abi: spokeAbi, functionName: "setUsingAsCollateral", args: [BigInt(stock.reserveId), true, holder] })),
-  call(spoke, encodeFunctionData({ abi: spokeAbi, functionName: "borrow", args: [BigInt(usdc.reserveId), borrowUsdc, holder] })),
-  call(usdc.underlying, encodeFunctionData({ abi: erc20Abi, functionName: "balanceOf", args: [holder] })),
-  call(spoke, encodeFunctionData({ abi: spokeAbi, functionName: "getUserAccountData", args: [holder] })),
-];
+  ...borrowCalls(market, holder, stock.reserveId, amount, borrowUsdc),
+  { to: usdc.underlying, data: encodeFunctionData({ abi: erc20Abi, functionName: "balanceOf", args: [holder] }) },
+  { to: spoke, data: encodeFunctionData({ abi: spokeAbi, functionName: "getUserAccountData", args: [holder] }) },
+].map((c) => ({ ...c, from: holder }));
 const usdcBefore = await client.readContract({ address: usdc.underlying, abi: erc20Abi, functionName: "balanceOf", args: [holder] });
 
 const [simulated] = await client.simulateBlocks({ blocks: [{ calls }], validation: false });
