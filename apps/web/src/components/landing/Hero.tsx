@@ -5,7 +5,7 @@ export function Hero() {
   return (
     <section>
       <div className="mx-auto max-w-2xl px-6 pb-24 pt-14 text-center sm:pt-20">
-        <Image src="/poses/story-1-hero.png" alt="A capybara hugging its share and holding dollar coins" width={150} height={150} priority className="mx-auto mb-6" />
+        <Image src="/poses/story-1-hero.png" alt="A capybara hugging its share and holding dollar coins" width={180} height={180} priority className="mx-auto mb-6" />
         <h1 className="mx-auto max-w-[15ch] text-[clamp(2.25rem,5vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
           Get cash without selling{" "}
           <span className="font-normal italic text-[var(--color-muted)]">your shares</span>
