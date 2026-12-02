@@ -247,21 +247,22 @@ BASE_RPC_URL=https://base-mainnet.g.alchemy.com/v2/<key>
 
 ## What works today
 
-**Observed on mainnet state (simulated, not sent)**
+**Observed on Base mainnet state (simulated, not sent)**
 - Pledge and borrow against a real NVDAc holding; Aave's health factor 1.58763 against Capybara's 1.5873.
-- A full loan: borrow, a week of interest, repay, take every unit back.
-- The API returns batches that pass a dry run as the user's wallet.
+- A full loan: borrow, a week of interest, repay, take every unit back. Cost 0.050991 USDC.
+- The live site at [capybara-peach.vercel.app](https://capybara-peach.vercel.app) passes `pnpm smoke`: every page and API route, a sensible borrow approved and dry-run as a real holder's wallet, a greedy one refused with the true maximum, bad input rejected.
+- The app's preview checks a borrow on a real holder's wallet against mainnet and reports whether it would go through.
 
 **Built, not yet observed end to end**
-- Repay and withdraw through the API on a wallet that actually has a loan.
+- Signing a batch with Base Account in one approval, and step by step with a browser wallet.
+- Repay and withdraw on a wallet that actually has a loan.
 
 **Deliberately absent**
-- No custody, no keys, no database.
+- No custody, no keys, no database, no contract of our own.
 - No US users.
 
 **Open work**
-- The interface.
-- A real signed loan from a real wallet, with its transaction hash here.
+- One real signed loan from a wallet outside the US, with its transaction hash here.
 
 <div align="center">
 
