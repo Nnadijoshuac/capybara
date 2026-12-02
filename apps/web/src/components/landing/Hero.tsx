@@ -11,10 +11,7 @@ export function Hero() {
           <span className="font-normal italic text-[var(--color-muted)]">your shares</span>
         </h1>
 
-        <p className="mx-auto mt-5 max-w-[42ch] text-[16px] leading-relaxed text-[var(--color-muted)]">
-          Borrow dollars against the Apple, Nvidia or Tesla shares you hold on Base. No credit check, and
-          the shares stay yours. You see the price that would cost you them before you sign anything.
-        </p>
+        <p className="mx-auto mt-5 text-[17px] text-[var(--color-muted)]">Borrow dollars against your stocks. Keep the shares.</p>
 
         <div className="mt-8 flex justify-center">
           <Link
@@ -25,9 +22,7 @@ export function Hero() {
           </Link>
         </div>
 
-        <p className="mt-6 text-[13px] text-[var(--color-muted)]">
-          Loans come from Aave&apos;s stock lending market on Base. Not available in the United States.
-        </p>
+        <p className="mt-6 text-[13px] text-[var(--color-muted)]">Not available in the US.</p>
       </div>
     </section>
   );
