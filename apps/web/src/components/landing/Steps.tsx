@@ -1,4 +1,4 @@
-import { Heading, Label, Section } from "./ui";
+import { Pose, Section, SectionHead } from "./ui";
 
 const steps = [
   {
@@ -26,8 +26,7 @@ const steps = [
 export function Steps() {
   return (
     <Section bordered>
-      <Label>How it works</Label>
-      <Heading first="Four steps for you" second="Aave underneath" />
+      <SectionHead label="How it works" first="Four steps for you" second="Aave underneath" pose={<Pose name="steps" alt="A capybara holding a dollar coin" />} />
 
       <div className="mt-10 divide-y divide-[var(--color-line)] border-y border-[var(--color-line)]">
         {steps.map((step) => (
