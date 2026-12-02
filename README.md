@@ -184,6 +184,7 @@ packages/scripts/src
 5. `pnpm simulate` and `pnpm roundtrip` prove a loan on mainnet state.
 6. `pnpm --filter @capybara/web dev` starts the API on port 3100.
 7. `pnpm test` runs the policy tests.
+8. With the site running, `pnpm smoke` checks every page and API route, including the refusals and the US block.
 
 ```bash
 BASE_RPC_URL=https://base-mainnet.g.alchemy.com/v2/<key>
