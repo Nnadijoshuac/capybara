@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 
 export const REPO = "https://github.com/Nnadijoshuac/capybara";
@@ -21,5 +22,23 @@ export function Heading({ first, second }: { first: string; second: string }) {
       {first}
       <span className="block font-normal italic text-[var(--color-muted)]">{second}</span>
     </h2>
+  );
+}
+
+/** A section's own capybara, beside its heading. */
+export function Pose({ name, alt }: { name: "hero" | "problem" | "steps" | "why" | "proof"; alt: string }) {
+  return <Image src={`/poses/capybara-${name}.png`} alt={alt} width={132} height={132} className="h-24 w-24 shrink-0 sm:h-[132px] sm:w-[132px]" />;
+}
+
+/** Label and heading on the left, the section's capybara on the right. */
+export function SectionHead({ label, first, second, pose }: { label: string; first: string; second: string; pose: ReactNode }) {
+  return (
+    <div className="flex flex-col-reverse gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <Label>{label}</Label>
+        <Heading first={first} second={second} />
+      </div>
+      {pose}
+    </div>
   );
 }
