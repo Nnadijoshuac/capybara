@@ -2,13 +2,13 @@ import Link from "next/link";
 import { RiverScene } from "./RiverScene";
 
 // The hero is a screen of its own: exactly the viewport under the nav, so the next section never
-// peeks in. The words sit in the empty sky, the riverbank fills the bottom.
+// peeks in. The words sit centred in the sky, a little above the middle so the riverbank has room.
 export function Hero() {
   return (
-    <section className="relative h-[calc(100svh-61px)] min-h-[560px] overflow-hidden">
+    <section className="relative flex h-[calc(100svh-61px)] min-h-[560px] items-center overflow-hidden">
       <RiverScene />
 
-      <div className="relative z-10 mx-auto max-w-2xl px-6 pt-[9vh] text-center sm:pt-[11vh]">
+      <div className="relative z-10 mx-auto -mt-[12vh] max-w-2xl px-6 text-center">
         <h1 className="mx-auto max-w-[15ch] text-[clamp(2.25rem,5vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
           Get cash without selling <span className="font-normal italic text-[var(--color-muted)]">your shares</span>
         </h1>
