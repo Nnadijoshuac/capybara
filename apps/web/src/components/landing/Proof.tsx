@@ -1,4 +1,4 @@
-import { Heading, Label, Section } from "./ui";
+import { Pose, Section, SectionHead } from "./ui";
 
 // Every figure comes from a run against Base mainnet state (pnpm roundtrip) or the test suite.
 const figures = [
@@ -10,8 +10,7 @@ const figures = [
 export function Proof() {
   return (
     <Section bordered>
-      <Label>What is actually built</Label>
-      <Heading first="Not a mockup" second="Real Aave, real prices" />
+      <SectionHead label="What is actually built" first="Not a mockup" second="Real Aave, real prices" pose={<Pose name="proof" alt="A capybara inspecting through a magnifying glass" />} />
 
       <p className="mt-8 max-w-[54ch] text-[16px] leading-relaxed text-[var(--color-muted)]">
         A wallet that holds Nvidia on Base today ran the exact batch Capybara asks you to sign: pledge one
