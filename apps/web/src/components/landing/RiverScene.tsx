@@ -18,12 +18,14 @@ type Layer = {
   /** How fast it drifts up while scrolling. 0 is fixed, higher is nearer. */
   depth: number;
   motion?: "sway" | "drift" | "bob" | "hover";
+  /** Sky things that would land on the headline or button on a narrow screen. */
+  wideOnly?: boolean;
 };
 
 const layers: Layer[] = [
   { src: "/hero/hills.webp", x: 0, y: 0, w: 100, depth: 0.05 },
-  { src: "/hero/cloud.webp", x: 15, y: 12, w: 13, depth: 0.08, motion: "drift" },
-  { src: "/hero/bird.webp", x: 71, y: 18, w: 7, depth: 0.12, motion: "bob" },
+  { src: "/hero/cloud.webp", x: 15, y: 12, w: 13, depth: 0.08, motion: "drift", wideOnly: true },
+  { src: "/hero/bird.webp", x: 71, y: 18, w: 7, depth: 0.12, motion: "bob", wideOnly: true },
   { src: "/hero/river.webp", x: 0, y: 0, w: 100, depth: 0.15 },
   { src: "/hero/lilies.webp", x: 32, y: 83, w: 14, depth: 0.2 },
   { src: "/hero/dragonfly.webp", x: 55, y: 57, w: 5.5, depth: 0.22, motion: "hover" },
@@ -85,7 +87,7 @@ export function RiverScene() {
       {layers.map((l) => (
         <div
           key={l.src}
-          className="absolute"
+          className={`absolute ${l.wideOnly ? "max-sm:hidden" : ""}`}
           style={{
             left: `${l.x}%`,
             top: `${l.y}%`,
