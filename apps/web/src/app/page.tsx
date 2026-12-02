@@ -1,9 +1,23 @@
-// Placeholder until the interface is designed. The API under /api is the working product today.
-export default function Home() {
+import { Hero } from "@/components/landing/Hero";
+import { Nav } from "@/components/landing/Nav";
+import { Footer, Outro } from "@/components/landing/Outro";
+import { Problem } from "@/components/landing/Problem";
+import { Proof } from "@/components/landing/Proof";
+import { Steps } from "@/components/landing/Steps";
+import { WhyBase } from "@/components/landing/WhyBase";
+
+// Every claim on this page is something the code in this repo does today.
+export default function LandingPage() {
   return (
-    <main style={{ padding: 48 }}>
-      <h1>Capybara</h1>
-      <p>Borrow against your stocks on Base without selling them.</p>
-    </main>
+    <>
+      <Nav />
+      <Hero />
+      <Problem />
+      <Steps />
+      <WhyBase />
+      <Proof />
+      <Outro />
+      <Footer />
+    </>
   );
 }
