@@ -30,10 +30,10 @@ export function Pose({ name, alt }: { name: string; alt: string }) {
   return <Image src={`/poses/${name}.png`} alt={alt} width={132} height={132} className="h-24 w-24 shrink-0 sm:h-[132px] sm:w-[132px]" />;
 }
 
-/** Label and heading on the left, the section's capybara on the right. */
-export function SectionHead({ label, first, second, pose }: { label: string; first: string; second: string; pose: ReactNode }) {
+/** Label and heading on one side, the section's capybara on the other. Sections alternate. */
+export function SectionHead({ label, first, second, pose, side = "right" }: { label: string; first: string; second: string; pose: ReactNode; side?: "left" | "right" }) {
   return (
-    <div className="flex flex-col-reverse gap-6 sm:flex-row sm:items-end sm:justify-between">
+    <div className={`flex flex-col-reverse gap-6 sm:items-end sm:justify-between ${side === "left" ? "sm:flex-row-reverse" : "sm:flex-row"}`}>
       <div>
         <Label>{label}</Label>
         <Heading first={first} second={second} />
