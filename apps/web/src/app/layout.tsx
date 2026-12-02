@@ -6,8 +6,8 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "Capybara: cash from your stocks without selling them",
-  description: "Borrow dollars against the tokenized stocks you hold on Base. No credit check, and the shares stay yours.",
+  title: "Capybara: get dollars without losing your shares",
+  description: "Selling loses you the shares. Borrow dollars against your tokenized stocks on Base instead, and they stay yours.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
