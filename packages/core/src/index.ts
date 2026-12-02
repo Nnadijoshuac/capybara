@@ -7,3 +7,4 @@ export * from "./session";
 export * from "./position";
 export * from "./actions";
 export * from "./quote";
+export * from "./simulate";
