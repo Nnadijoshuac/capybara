@@ -4,7 +4,7 @@
 
 # Capybara
 
-**Get dollars without losing your shares.**
+**Get money without selling your shares.**
 
 Selling loses you the shares. Borrowing against them on Base doesn't: one tap, in plain language.
 

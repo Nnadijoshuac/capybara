@@ -6,7 +6,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "Capybara: get dollars without losing your shares",
+  title: "Capybara: get money without selling your shares",
   description: "Selling loses you the shares. Borrow dollars against your tokenized stocks on Base instead, and they stay yours.",
 };
 
