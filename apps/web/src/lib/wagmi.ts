@@ -7,7 +7,7 @@ import { baseAccount, injected } from "wagmi/connectors";
 // The browser reads through Base's public RPC; the keyed RPC stays on the server.
 export const wagmiConfig = createConfig({
   chains: [base],
-  connectors: [baseAccount({ appName: "Capybara", appLogoUrl: "https://capybara.vercel.app/capybara-logo.png" }), injected()],
+  connectors: [baseAccount({ appName: "Capybara", appLogoUrl: "https://raw.githubusercontent.com/Nnadijoshuac/capybara/main/apps/web/public/capybara-logo.png" }), injected()],
   transports: { [base.id]: http("https://mainnet.base.org") },
   ssr: true,
 });
