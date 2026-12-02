@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { RiverScene } from "./RiverScene";
+import { ScrollAway } from "./ScrollAway";
 
 // The hero is a screen of its own: exactly the viewport under the nav, so the next section never
 // peeks in. The words sit centred in the sky, a little above the middle so the riverbank has room.
@@ -10,7 +11,7 @@ export function Hero() {
       {/* The river melts into the page instead of stopping at a hard line. */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-24 bg-gradient-to-b from-transparent to-[var(--color-paper)]" />
 
-      <div className="relative z-10 mx-auto -mt-[12vh] max-w-2xl px-6 text-center">
+      <ScrollAway className="relative z-[1] mx-auto -mt-[12vh] max-w-2xl px-6 text-center">
         <h1 className="mx-auto max-w-[15ch] text-[clamp(2.25rem,5vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
           Get cash without selling <span className="font-normal italic text-[var(--color-muted)]">your shares</span>
         </h1>
@@ -26,7 +27,7 @@ export function Hero() {
           </Link>
           <span className="text-[13px] text-[var(--color-muted)]">Not available in the US.</span>
         </div>
-      </div>
+      </ScrollAway>
     </section>
   );
 }
