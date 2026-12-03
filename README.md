@@ -40,7 +40,7 @@ Selling loses you the shares. Borrowing against them on Base doesn't: one tap, i
 | Borrowing against a real NVDAc holding works on today's mainnet state, and Aave's health factor matches Capybara's to 0.0003 | Simulated, not sent. No signature from a real user yet |
 | A full loan round trip returns every unit of stock and costs only interest | The app has only been exercised in preview, on a real holder's wallet, read-only |
 | The live app checks and dry-runs a borrow as the user's wallet on mainnet before asking for a signature | Signing has been built for Base Account and browser wallets but not yet used for real |
-| Policy refuses unsafe borrows and unsafe withdrawals (35 unit tests) | Offer fractions (70% / 55% of Aave's limit) are our judgement, not a risk model |
+| Policy refuses unsafe borrows and unsafe withdrawals (39 unit tests) | Offer fractions (70% / 55% of Aave's limit) are our judgement, not a risk model |
 | US visitors are refused (HTTP 451), and the country cannot be faked with a header | Country comes from the visitor's IP; a VPN gets around it |
 
 <details>
@@ -88,12 +88,39 @@ A loan locks only the shares it needs. $100 against a wallet holding 9,625 NVDA 
 
 **No tokenized stocks? See it with a real holder.** The app has a read-only preview on a wallet that holds NVDAc on Base today. Typing an amount and pressing "Check it on Base" runs the same server check and dry run a real borrow goes through, and answers "Checked against Base mainnet just now: this loan would go through." Nothing can be signed in preview.
 
+## Bankr
+
+People who keep their stocks in a [Bankr](https://bankr.bot) wallet can borrow by saying so. Capybara ships a Bankr skill in [`skills/capybara`](skills/capybara). Install it by telling Bankr:
+
+```text
+install the capybara skill from https://github.com/Nnadijoshuac/capybara/tree/main/skills/capybara
+```
+
+```text
+You:   I need $250 but I don't want to sell my NVDA
+Bankr: Borrow $250 against 3.49 of your NVDA? Safe unless NVDA falls below $102,
+       30% under today. About 18¢ a week. yes/no
+You:   yes
+Bankr: Done. $250 is in your wallet and your NVDA is still yours.
+```
+
+The split of work is strict. The skill's script asks Capybara; Capybara reads Base fresh, picks the fewest shares to lock, applies the same limits as the app and dry-runs the whole sequence on mainnet as the Bankr wallet. It returns unsigned transactions in order, each with a line saying what it does. Bankr's own wallet sends them one at a time. Capybara never holds a key, and the model never builds calldata.
+
+| Endpoint | Ask | Answer |
+| --- | --- | --- |
+| `POST /api/agent/borrow` | `{ wallet, stock: "NVDA", dollars: "250" }` | a sentence with the safe line and weekly cost, and the transactions |
+| `GET /api/agent/position/:wallet` | | what is owed, the safe line, the cost, what is still on offer |
+| `POST /api/agent/repay` | `{ wallet, dollars: "100" \| "all" }` | "all" clears the loan and unlocks every share in the same run |
+
+The numbers above are from a dry run for a real Nvidia holder on 3 December 2026. Bankr's wallet needs arbitrary contract calls switched on (it asks for MFA) and a little ETH for gas.
+
 ## Architecture
 
 | Surface | What it does |
 | --- | --- |
 | `packages/core` | All chain logic: reading the market and a wallet, the borrowing policy, the transactions, the dry run |
-| `apps/web` | Next.js. Today: the API. Next: the interface |
+| `apps/web` | Next.js: the landing page, the app, and the API the app and agents call |
+| `skills/capybara` | The Bankr skill: instructions for the agent and a script that calls the API |
 | `packages/scripts` | `probe`, `simulate`, `roundtrip`: proofs against mainnet state |
 
 Truth lives on chain. Capybara holds no funds, no keys and no database. It reads Aave and the stock tokens, decides what is sensible to offer, and returns a batch for the user's own wallet to sign.
@@ -195,9 +222,10 @@ The first borrow screen pledged everything the wallet held of the chosen stock. 
 
 | Package | Lines | What it is |
 | --- | --- | --- |
-| `packages/core` | 884 | All chain logic and every lending decision, with its tests |
-| `apps/web` | 1419 | The landing page, the app and the API |
-| `packages/scripts` | 332 | Proofs against mainnet state, and the smoke test |
+| `packages/core` | 935 | All chain logic and every lending decision, with its tests |
+| `apps/web` | 1782 | The landing page, the app and the API |
+| `packages/scripts` | 362 |
+| `skills/capybara` | 152 | The Bankr skill | Proofs against mainnet state, and the smoke test |
 
 ```text
 packages/core/src
@@ -214,12 +242,15 @@ apps/web/src
   app/page.tsx              the landing page
   app/app/page.tsx          the app
   app/api/*                 market, account, borrow, repay, withdraw
+  app/api/agent/*           borrow, position, repay in plain words, for Bankr
   components/landing/*      hero riverbank (layered, parallax), sections, story poses
   components/app/*          connect, dashboard, borrow dollars, your loan, batch signing
-  lib/                      server reads, API client, formatting, share locking
+  lib/                      server reads, the shared borrow check, API client, formatting
   proxy.ts                  refuses US visitors
 packages/scripts/src
   probe.ts  simulate-borrow.ts  simulate-roundtrip.ts  smoke.ts
+skills/capybara
+  SKILL.md  catalog.json  scripts/capybara.mjs
 brand/
   the capybara (logo, story poses, hero layers) and the colours taken from it
 ```
@@ -252,10 +283,12 @@ BASE_RPC_URL=https://base-mainnet.g.alchemy.com/v2/<key>
 - A full loan: borrow, a week of interest, repay, take every unit back. Cost 0.050991 USDC.
 - The live site at [capybara-peach.vercel.app](https://capybara-peach.vercel.app) passes `pnpm smoke`: every page and API route, a sensible borrow approved and dry-run as a real holder's wallet, a greedy one refused with the true maximum, bad input rejected.
 - The app's preview checks a borrow on a real holder's wallet against mainnet and reports whether it would go through.
+- The Bankr skill's script against the agent endpoints: a $250 borrow for a real holder comes back as four checked transactions; a greedy one, a stock the wallet lacks and an unknown ticker are each refused in words.
 
 **Built, not yet observed end to end**
 - Signing a batch with Base Account in one approval, and step by step with a browser wallet.
 - Repay and withdraw on a wallet that actually has a loan.
+- The Bankr skill inside Bankr itself, sending from a real Bankr wallet.
 
 **Deliberately absent**
 - No custody, no keys, no database, no contract of our own.
@@ -263,6 +296,7 @@ BASE_RPC_URL=https://base-mainnet.g.alchemy.com/v2/<key>
 
 **Open work**
 - One real signed loan from a wallet outside the US, with its transaction hash here.
+- The US block works on the caller's IP. Agent calls come from Bankr's servers, so if those sit in the US they are refused too. Bankr already checks a person's location before they can hold the shares; whether to let agent calls through is still to be decided.
 
 <div align="center">
 
