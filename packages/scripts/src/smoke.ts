@@ -92,6 +92,36 @@ await check("withdrawing with nothing pledged says so", async () => {
   return status === 400 ? true : `status ${status}`;
 });
 
+
+// The agent endpoints Bankr calls: plain tickers and dollars in, a sentence and ordered transactions out.
+await check("agent: a sensible borrow comes back as ordered transactions with a line each", async () => {
+  const { status, body } = await json(await post("/api/agent/borrow", { wallet: HOLDER, stock: "nvda", dollars: "250" }));
+  const txs = body.transactions as { to: string; data: string; chainId: number; description: string }[] | undefined;
+  if (status !== 200 || !body.ok || !txs) return `status ${status}: ${JSON.stringify(body).slice(0, 160)}`;
+  if (txs.length !== 4 || txs.some((t) => !t.data.startsWith("0x") || t.chainId !== 8453 || !t.description)) return "transactions malformed";
+  return String(body.say).includes("Safe unless") ? true : "say has no safe line";
+});
+await check("agent: a greedy borrow is refused with the maximum in words", async () => {
+  const { status, body } = await json(await post("/api/agent/borrow", { wallet: HOLDER, stock: "NVDA", dollars: "999999" }));
+  return status === 409 && String(body.say).includes("The most is") ? true : `status ${status}`;
+});
+await check("agent: a stock the wallet does not hold is refused plainly", async () => {
+  const { status, body } = await json(await post("/api/agent/borrow", { wallet: HOLDER, stock: "AAPL", dollars: "10" }));
+  return status === 409 && body.reason === "no-stock" ? true : `status ${status} ${body.reason}`;
+});
+await check("agent: a ticker Capybara does not lend against is named", async () => {
+  const { status, body } = await json(await post("/api/agent/borrow", { wallet: HOLDER, stock: "PEPE", dollars: "10" }));
+  return status === 400 && String(body.error).includes("NVDA") ? true : `status ${status}`;
+});
+await check("agent: position reads out what is on offer", async () => {
+  const { status, body } = await json(await get(`/api/agent/position/${HOLDER}`));
+  return status === 200 && String(body.say).startsWith("No loan. Up to $") ? true : `status ${status}: ${body.say}`;
+});
+await check("agent: repaying with no loan says so", async () => {
+  const { status, body } = await json(await post("/api/agent/repay", { wallet: HOLDER, dollars: "all" }));
+  return status === 409 && body.reason === "nothing-owed" ? true : `status ${status}`;
+});
+
 // On a deployment Vercel sets x-vercel-ip-country itself from the real IP and ignores the one we
 // send, so the US block can only be exercised against a local server.
 const local = /localhost|127\.0\.0\.1/.test(BASE);
