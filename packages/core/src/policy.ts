@@ -133,6 +133,29 @@ export function maxWithdraw(p: Position, symbol: string, session: MarketSession)
   return removable < c.amount ? removable : c.amount;
 }
 
+/** The fewest shares of one stock to lock so that `wantUsd` fits under the offer, rounded up to a
+ *  hundredth of a share and capped at what the wallet holds. Locking only what the loan needs keeps
+ *  the rest of the portfolio free and makes the safe line mean something. `limitBps` is the
+ *  stock's collateral factor on Aave. */
+export function sharesToLock(
+  base: Position,
+  stock: { decimals: number; price: bigint; limitBps: number },
+  inWallet: bigint,
+  wantUsd: bigint,
+  session: MarketSession,
+): bigint {
+  const short = wantUsd - availableToBorrow(base, session);
+  if (short <= 0n) return 0n;
+  // each share adds price * limit * offer fraction of room
+  const perShare = (stock.price * BigInt(stock.limitBps) * OFFER_FRACTION_BPS[session]) / BPS / BPS;
+  if (perShare === 0n) return inWallet;
+  const unit = 10n ** BigInt(stock.decimals);
+  const step = unit / 100n > 0n ? unit / 100n : 1n;
+  let amount = (short * unit + perShare - 1n) / perShare;
+  amount = ((amount + step - 1n) / step) * step;
+  return amount < inWallet ? amount : inWallet;
+}
+
 /** USDC base units (6 decimals) to USD_DECIMALS and back. USDC is counted at $1, as Aave does. */
 export const usdcToUsd = (usdc: bigint) => usdc * 100n;
 export const usdToUsdc = (usdValue: bigint) => usdValue / 100n;

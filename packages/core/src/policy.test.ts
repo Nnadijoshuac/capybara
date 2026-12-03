@@ -9,6 +9,7 @@ import {
   maxWithdraw,
   offerCeiling,
   repayToBeSafe,
+  sharesToLock,
   totalValue,
   usd,
   usdcToUsd,
@@ -169,5 +170,32 @@ describe("units", () => {
   it("converts USDC base units to 8-decimal USD and back", () => {
     expect(usdcToUsd(1_500_000n)).toBe(usd(1.5));
     expect(usdToUsdc(usd(1.5))).toBe(1_500_000n);
+  });
+});
+
+describe("sharesToLock", () => {
+  const stock = { decimals: 8, price: usd(153.84), limitBps: 7000 };
+
+  it("locks the fewest hundredths of a share that cover the loan", () => {
+    // each NVDA share adds 153.84 x 70% x 70% = $75.38 of room while the market is open
+    const lock = sharesToLock(pos([]), stock, 10n * 10n ** 8n, usd(250), "open");
+    expect(lock).toBe(332_000_000n);
+    const after = pos([{ ...nvda(3.32) }]);
+    expect(availableToBorrow(after, "open") >= usd(250)).toBe(true);
+    expect(availableToBorrow(pos([nvda(3.31)]), "open") < usd(250)).toBe(true);
+  });
+
+  it("locks nothing new when the shares already pledged cover it", () => {
+    expect(sharesToLock(pos([nvda(10)]), stock, 5n * 10n ** 8n, usd(100), "open")).toBe(0n);
+  });
+
+  it("never locks more than the wallet holds", () => {
+    expect(sharesToLock(pos([]), stock, 2n * 10n ** 8n, usd(10_000), "open")).toBe(2n * 10n ** 8n);
+  });
+
+  it("needs more shares while the market is closed", () => {
+    const open = sharesToLock(pos([]), stock, 100n * 10n ** 8n, usd(250), "open");
+    const closed = sharesToLock(pos([]), stock, 100n * 10n ** 8n, usd(250), "closed");
+    expect(closed > open).toBe(true);
   });
 });
