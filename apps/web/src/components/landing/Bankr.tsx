@@ -13,6 +13,7 @@ const chat: [who: "you" | "bankr", text: string][] = [
 
 export function Bankr() {
   return (
+    <div id="bankr" className="scroll-mt-16">
     <Section bordered>
       <div className="grid gap-12 md:grid-cols-2 md:items-end">
         <div>
@@ -44,5 +45,6 @@ export function Bankr() {
         </div>
       </div>
     </Section>
+    </div>
   );
 }

@@ -52,6 +52,9 @@ function Connect({ onPreview }: { onPreview: () => void }) {
       <button onClick={onPreview} className="mt-10 text-[14px] text-[var(--color-accent)] underline-offset-4 hover:underline">
         No tokenized stocks? See it with a real holder
       </button>
+      <a href="/#bankr" className="mt-3 text-[14px] text-[var(--color-muted)] underline-offset-4 hover:text-[var(--color-ink)] hover:underline">
+        Shares in Bankr? Ask Bankr instead
+      </a>
     </main>
   );
 }
