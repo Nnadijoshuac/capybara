@@ -1,3 +1,4 @@
+import { Bankr } from "@/components/landing/Bankr";
 import { Hero } from "@/components/landing/Hero";
 import { Nav } from "@/components/landing/Nav";
 import { Footer, Outro } from "@/components/landing/Outro";
@@ -14,6 +15,7 @@ export default function LandingPage() {
       <Steps />
       <WhyBase />
       <Proof />
+      <Bankr />
       <Outro />
       <Footer />
     </>
