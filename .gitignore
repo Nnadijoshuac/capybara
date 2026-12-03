@@ -1,5 +1,5 @@
 # Build log and notes for the agent working on this repo. Never shipped.
-agent/
+/agent/
 
 node_modules/
 .env
