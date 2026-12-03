@@ -292,11 +292,10 @@ BASE_RPC_URL=https://base-mainnet.g.alchemy.com/v2/<key>
 
 **Deliberately absent**
 - No custody, no keys, no database, no contract of our own.
-- No US users.
+- No US users. The block covers the agent endpoints too: a call from a US address gets HTTP 451, wherever the person behind it is.
 
 **Open work**
 - One real signed loan from a wallet outside the US, with its transaction hash here.
-- The US block works on the caller's IP. Agent calls come from Bankr's servers, so if those sit in the US they are refused too. Bankr already checks a person's location before they can hold the shares; whether to let agent calls through is still to be decided.
 
 <div align="center">
 
