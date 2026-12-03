@@ -4,7 +4,7 @@ import { Pose, Section, SectionHead } from "./ui";
 const figures = [
   ["5¢", "a week's loan on one Nvidia share"],
   ["70%", "the most of Aave's limit we offer"],
-  ["35", "tests on the lending rules"],
+  ["39", "tests on the lending rules"],
 ];
 
 export function Proof() {
