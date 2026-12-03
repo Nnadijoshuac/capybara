@@ -1,5 +1,5 @@
 import { availableToBorrow, marketSession, quote, usdToUsdc, type Position } from "@capybara/core";
-import { cost, pct, shares, ticker, usd, usdc } from "@/lib/format";
+import { cost, pct, shares, ticker, usd, spoken as usdc } from "@/lib/format";
 import { account, handle, json, market, parseAddress } from "@/lib/server";
 
 export const dynamic = "force-dynamic";

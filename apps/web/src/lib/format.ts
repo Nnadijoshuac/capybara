@@ -7,6 +7,8 @@ const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "U
 export const usd = (v: bigint) => dollars.format(Number(v) / 1e8);
 /** USDC base units to "$1,234.56". */
 export const usdc = (v: bigint) => dollars.format(Number(v) / 1e6);
+/** The way people say an amount: "$250", or "$250.40" when there are cents. */
+export const spoken = (v: bigint) => usdc(v).replace(/\.00$/, "");
 /** A weekly cost: shows cents under a dollar ("5¢"), dollars above. */
 export const cost = (v: bigint) => (v < 100_000_000n ? `${Math.max(1, Math.round(Number(v) / 1e6))}¢` : usd(v));
 /** Raw token units to a short share count. */

@@ -1,6 +1,6 @@
 import { marketSession, sharesToLock, usdcToUsd, type Call, type Quote } from "@capybara/core";
 import { prepareBorrow } from "@/lib/borrow";
-import { cost, parseDollars, pct, shares, ticker, usd, usdc } from "@/lib/format";
+import { cost, parseDollars, pct, shares, ticker, usd, spoken as usdc } from "@/lib/format";
 import { account, BadRequest, handle, json, market, parseAddress } from "@/lib/server";
 
 export const dynamic = "force-dynamic";

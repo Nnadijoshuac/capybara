@@ -1,5 +1,5 @@
 import { dryRun, repayCalls, withdrawCalls, type Call } from "@capybara/core";
-import { parseDollars, shares, ticker, usdc } from "@/lib/format";
+import { parseDollars, shares, ticker, spoken as usdc } from "@/lib/format";
 import { account, BadRequest, client, handle, json, market, parseAddress } from "@/lib/server";
 
 export const dynamic = "force-dynamic";
