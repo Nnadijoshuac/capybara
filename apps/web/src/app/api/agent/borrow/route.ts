@@ -30,6 +30,10 @@ export function POST(req: Request) {
     const a = await account(user, true);
     const held = a.holdings.find((h) => h.reserveId === stock.reserveId);
     const inWallet = held?.inWallet ?? 0n;
+    if (inWallet === 0n && !(held?.isCollateral && held.pledged > 0n)) {
+      const t = ticker(stock.symbol);
+      return json({ ok: false, reason: "no-stock", say: `This wallet holds no ${t} on Base, so there is nothing to borrow against.` }, 409);
+    }
     const session = marketSession(m.readAt, Math.min(a.oldestPriceUpdate, stock.priceUpdatedAt));
     const pledge = sharesToLock(
       a.position,
