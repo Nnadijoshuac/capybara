@@ -12,6 +12,8 @@ Selling loses you the shares. Borrowing against them on Base doesn't: one tap, i
 
 <a href="https://x.com/NnadiJoshuaC/status/2129065168512614872"><img src="docs/demo-video.jpg" alt="Watch the 2-minute Capybara demo on X" width="720" /></a>
 
+**Demo video:** https://x.com/NnadiJoshuaC/status/2129065168512614872
+
 <sub>BASE · AAVE V4 EQUITIES HUB · COINBASE TOKENIZED STOCKS · CHAINLINK · VIEM · NEXT.JS</sub>
 
 <sub>The site runs on Base mainnet. Every number below was measured against live mainnet state, but no loan has been signed and sent yet: loans are proven with `eth_simulateV1` on the latest block.</sub>
