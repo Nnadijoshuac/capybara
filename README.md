@@ -8,7 +8,9 @@
 
 Selling loses you the shares. Borrowing against them on Base doesn't: one tap, in plain language.
 
-[Live site](https://capybara-peach.vercel.app) · [Open the app](https://capybara-peach.vercel.app/app) · [What works today](#what-works-today) · [Run locally](#run-locally) · [Base Stocks Maxxing](https://www.base.org/stocksmaxxing)
+[Watch the demo](https://x.com/NnadiJoshuaC/status/2129065168512614872) · [Live site](https://capybara-peach.vercel.app) · [Open the app](https://capybara-peach.vercel.app/app) · [What works today](#what-works-today) · [Run locally](#run-locally) · [Base Stocks Maxxing](https://www.base.org/stocksmaxxing)
+
+<a href="https://x.com/NnadiJoshuaC/status/2129065168512614872"><img src="docs/demo-video.jpg" alt="Watch the 2-minute Capybara demo on X" width="720" /></a>
 
 <sub>BASE · AAVE V4 EQUITIES HUB · COINBASE TOKENIZED STOCKS · CHAINLINK · VIEM · NEXT.JS</sub>
 
