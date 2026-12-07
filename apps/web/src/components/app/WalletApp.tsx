@@ -3,10 +3,10 @@
 import { AppShell } from "./AppShell";
 import { Providers } from "./Providers";
 
-export function WalletApp() {
+export function WalletApp({ viewOnly }: { viewOnly: boolean }) {
   return (
     <Providers>
-      <AppShell />
+      <AppShell viewOnly={viewOnly} />
     </Providers>
   );
 }

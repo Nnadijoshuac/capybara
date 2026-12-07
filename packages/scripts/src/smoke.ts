@@ -1,5 +1,5 @@
 // Checks a running Capybara (pnpm --filter @capybara/web dev, or a deployment) end to end:
-// every page, every API route, the refusals and the US block. Prints one line per check and
+// every page, every API route, the refusals and what US visitors may and may not do. Prints one line per check and
 // exits non-zero if any fails.
 //
 //   pnpm smoke                         http://localhost:3100
@@ -126,12 +126,38 @@ await check("agent: repaying with no loan says so", async () => {
 // send, so the US block can only be exercised against a local server.
 const local = /localhost|127\.0\.0\.1/.test(BASE);
 if (!local) console.log("skip  US block: Vercel sets the visitor's country itself, so it cannot be faked from here");
-if (local) await check("US visitors are turned away from the API", async () => {
-  return (await get("/api/market", { "x-vercel-ip-country": "US" })).status === 451 ? true : "not 451";
-});
+const US = { "x-vercel-ip-country": "US" };
+const postUS = (path: string, body: unknown) =>
+  fetch(BASE + path, { method: "POST", headers: { "content-type": "application/json", ...US }, body: JSON.stringify(body) });
+// Any wallet but the preview one. Its key is irrelevant: the request must not even be built.
+const STRANGER = "0x000000000000000000000000000000000000dEaD";
 
-if (local) await check("US visitors are turned away from the site", async () => {
-  return (await get("/", { "x-vercel-ip-country": "US" })).status === 451 ? true : "not 451";
+if (local) await check("US visitors can see the landing page and the app", async () => {
+  const a = (await get("/", US)).status, b = (await get("/app", US)).status;
+  return a === 200 && b === 200 ? true : `landing ${a}, app ${b}`;
+});
+if (local) await check("US visitors can read the market", async () => {
+  return (await get("/api/market", US)).status === 200 ? true : "not 200";
+});
+if (local) await check("US visitors can run the preview", async () => {
+  const r = await postUS("/api/borrow", { user: HOLDER, reserveId: NVDA_RESERVE, pledge: "100000000", borrowUsdc: "20000000" });
+  return r.status === 200 ? true : `status ${r.status}`;
+});
+if (local) await check("US visitors cannot build a loan for their own wallet", async () => {
+  const codes = await Promise.all([
+    postUS("/api/borrow", { user: STRANGER, reserveId: NVDA_RESERVE, pledge: "1", borrowUsdc: "1" }),
+    postUS("/api/repay", { user: STRANGER, amount: "all" }),
+    postUS("/api/withdraw", { user: STRANGER, reserveId: NVDA_RESERVE, amount: "all" }),
+  ]).then((rs) => rs.map((r) => r.status));
+  return codes.every((c) => c === 451) ? true : `got ${codes.join(", ")}`;
+});
+if (local) await check("US visitors are turned away from every agent route", async () => {
+  const codes = await Promise.all([
+    postUS("/api/agent/borrow", { wallet: HOLDER, stock: "NVDA", dollars: "10" }),
+    postUS("/api/agent/repay", { wallet: HOLDER, dollars: "all" }),
+    get(`/api/agent/position/${HOLDER}`, US),
+  ]).then((rs) => rs.map((r) => r.status));
+  return codes.every((c) => c === 451) ? true : `got ${codes.join(", ")}`;
 });
 
 console.log(failed ? `\n${failed} check(s) failed` : "\nall checks passed");

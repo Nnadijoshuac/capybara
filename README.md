@@ -45,7 +45,7 @@ Selling loses you the shares. Borrowing against them on Base doesn't: one tap, i
 | A full loan round trip returns every unit of stock and costs only interest | The app has only been exercised in preview, on a real holder's wallet, read-only |
 | The live app checks and dry-runs a borrow as the user's wallet on mainnet before asking for a signature | Signing has been built for Base Account and browser wallets but not yet used for real |
 | Policy refuses unsafe borrows and unsafe withdrawals (39 unit tests) | Offer fractions (70% / 55% of Aave's limit) are our judgement, not a risk model |
-| US visitors are refused (HTTP 451), and the country cannot be faked with a header | Country comes from the visitor's IP; a VPN gets around it |
+| US visitors can look but not borrow: they see the site and the read-only preview, and every route that builds a loan for their own wallet, plus every agent route, answers HTTP 451. The country cannot be faked with a header | Country comes from the visitor's IP; a VPN gets around it |
 
 <details>
 <summary><b>Contents</b></summary>
@@ -219,7 +219,7 @@ The first borrow screen pledged everything the wallet held of the chosen stock. 
 <details>
 <summary><b>7. The US block cannot be tested from outside the US, which is the point</b></summary>
 
-`pnpm smoke` fakes an American visitor by sending `x-vercel-ip-country: US`. Locally that returns 451. Against the deployment it returned 200, because Vercel sets that header itself from the real IP and drops the one sent. So the check runs locally and is skipped against a deployment, and nobody can get past the block by sending a header.
+`pnpm smoke` fakes an American visitor by sending `x-vercel-ip-country: US`. Locally the pages, the market and the preview answer 200, and a loan for any other wallet or any agent route answers 451. Against the deployment it returned 200, because Vercel sets that header itself from the real IP and drops the one sent. So the check runs locally and is skipped against a deployment, and nobody can get past the block by sending a header.
 </details>
 
 ## Repository map
@@ -250,7 +250,7 @@ apps/web/src
   components/landing/*      hero riverbank (layered, parallax), sections, story poses
   components/app/*          connect, dashboard, borrow dollars, your loan, batch signing
   lib/                      server reads, the shared borrow check, API client, formatting
-  proxy.ts                  refuses US visitors
+  proxy.ts                  lets US visitors look, never borrow
 packages/scripts/src
   probe.ts  simulate-borrow.ts  simulate-roundtrip.ts  smoke.ts
 skills/capybara
@@ -296,7 +296,7 @@ BASE_RPC_URL=https://base-mainnet.g.alchemy.com/v2/<key>
 
 **Deliberately absent**
 - No custody, no keys, no database, no contract of our own.
-- No US users. The block covers the agent endpoints too: a call from a US address gets HTTP 451, wherever the person behind it is.
+- No US borrowers. US visitors can read the site and run the preview, which only ever builds loans for one public holder's wallet. Building a loan for any other wallet, and every agent endpoint, gets HTTP 451.
 
 **Open work**
 - One real signed loan from a wallet outside the US, with its transaction hash here.

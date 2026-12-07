@@ -9,6 +9,6 @@ const App = dynamic(() => import("./WalletApp").then((m) => m.WalletApp), {
   loading: () => <p className="mt-24 text-center text-[15px] text-[var(--color-muted)]">Loading…</p>,
 });
 
-export function ClientApp() {
-  return <App />;
+export function ClientApp({ viewOnly }: { viewOnly: boolean }) {
+  return <App viewOnly={viewOnly} />;
 }
